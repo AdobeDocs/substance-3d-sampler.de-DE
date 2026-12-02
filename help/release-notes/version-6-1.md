@@ -2,9 +2,9 @@
 description: Lesen Sie die Versionshinweise für Substance 3D Sampler 6.1, um mehr über die neuen Funktionen, Verbesserungen und Arbeitsablaufverbesserungen zu erfahren.
 title: Version 6.1
 hold: true
-source-git-commit: 99bb504f8dd5c485bf0d208a85cc3825d186c55f
+source-git-commit: c2edde227b7c2220f21c20e865f5d8291c3b7a62
 workflow-type: tm+mt
-source-wordcount: '1167'
+source-wordcount: '1406'
 ht-degree: 0%
 ---
 
@@ -40,9 +40,12 @@ Weitere Informationen [*hier*](https://www.adobe.com/go/substance-3d-sampler-6.1
 
 ## Hinzugefügt
 
+* &lbrack;3D-Ansicht&rbrack; Integrierte Meshs mit unterteilten Versionen aktualisieren
 * &lbrack;Anwendung&rbrack; Neue Möglichkeit, Warnungen zu minimalen Hardwareanforderungen zu melden
 * &lbrack;Captis&rbrack; Fügen Sie eine Option hinzu, um zwischen 4 und 8 Polarisationswinkeln zu wählen
+* &lbrack;Captis&rbrack; Erkennen von nicht verbundenen Captis-Geräten
 * &lbrack;Captis&rbrack; Neue Captis-Schnellaktion
+* &lbrack;Inhalt&rbrack; Starter-Element und Mesh-Elemente für die Stickerei aktualisieren
 * &lbrack;Export&rbrack; Fehler beim Export ordnungsgemäß dem Benutzer melden
 * &lbrack;Export&rbrack; Exportvorgabe für unreales Engine 4 aktualisieren (umbenannt in Unreal Engine 5)
 * &lbrack;Performance&rbrack; Asset-Erstellung aus Datei ist jetzt asynchron
@@ -58,19 +61,27 @@ Weitere Informationen [*hier*](https://www.adobe.com/go/substance-3d-sampler-6.1
 ## Fest
 
 * &lbrack;3D-Ansicht&rbrack; Sofortige UV-Versatz- und Drehungskorrektur, Entfernen der normalen Skalierung für OpenPBR
+* &lbrack;3D-Ansicht&rbrack; Beheben des Hydra-Viewport-Renderings unter Linux
 * &lbrack;3D-Ansicht&rbrack; Absturz verhindern, indem sichergestellt wird, dass während des Löschens des Viewports keine Bühnenbearbeitung erfolgt
 * &lbrack;3D-Ansicht&rbrack; Richtiges Entfernen von Versatz- (Height-)Informationen beim Ändern des angezeigten Elements
 * &lbrack;3D-Ansicht&rbrack; Richtige Aktualisierung des Dokuments beim Löschen von Mesh
+* &lbrack;Analyse&rbrack; Absturz verhindern, wenn das Analytics-SDK nicht initialisiert werden kann
 * &lbrack;Anwendung&rbrack; Sicherstellen, dass die Oberfläche lebendig bleibt, wenn Debuginformationen für dynamische Filter berechnet werden
 * &lbrack;Anwendung&rbrack; Absturz beim Beenden in der Szene beheben
 * &lbrack;Anwendung&rbrack; Beheben eines potenziellen Absturzes beim Löschen eines Assets, während der Asset-Datenbankdienst heruntergefahren wird
-* &lbrack;Anwendung&rbrack; Sichern Sie den Cache-Debug-Info-Thread, um einen Absturz zu verhindern
+* &lbrack;Anwendung&rbrack; Beheben der Eclair-Abschaltungsressourcen und der Produzentenlebensdauer
+* &lbrack;Anwendung&rbrack; Harden Qt und Pfade zum Herunterfahren von Anwendungen
+* &lbrack;Anwendung&rbrack; Verbesserte Erkennung unterhalb der minimalen Spezifikation mit RAM und VRAM Sicherheitsmargen
+* &lbrack;Anwendung&rbrack; Beibehalten des Batch-Renderers, während ausstehende Cache-Anforderungen abgeschlossen sind
+* &lbrack;Anwendung&rbrack; Absturz durch gleichzeitigen Zugriff auf das Substance-Framework verhindern
 * &lbrack;Anwendung&rbrack; Verhindern eines Absturzes durch Testen des Knotens ist nicht NULL, bevor auf ihn zugegriffen wird
 * &lbrack;Anwendung&rbrack; Absturz verhindern, der durch den Zugriff auf das erste Element eines leeren Vektors verursacht wird
 * &lbrack;Anwendung&rbrack; Absturz in &quot;invalidateVisibleIfs&quot; verhindern
 * &lbrack;Anwendung&rbrack; Verhindern eines Absturzes beim Erstellen von Assets, während der Datenbankdienst heruntergefahren wird
 * &lbrack;Anwendung&rbrack; Rennbedingung bei Ausfahrt verhindern
+* &lbrack;Anwendung&rbrack; Sichern Sie den Cache-Debug-Info-Thread, um einen Absturz zu verhindern
 * &lbrack;Assets&rbrack; Sicherstellen, dass die Ressourcen hinter der rechten Sperre ordnungsgemäß geschützt sind
+* &lbrack;Assets&rbrack; Aktualisieren der Baumsammlungsmodelle im Hauptthread
 * &lbrack;Captis&rbrack; Fehler mit Intensitätswert im manuellen Modus
 * &lbrack;Captis&rbrack; Benutzer dürfen keine Zone auswählen, die größer ist als das Backend erlaubt
 * &lbrack;Kanaleinstellungen&rbrack; Doppeltes Auftreten von SpecularColor in ASM
@@ -96,9 +107,14 @@ Weitere Informationen [*hier*](https://www.adobe.com/go/substance-3d-sampler-6.1
 * &lbrack;Layers&rbrack; Absturz beim Reduzieren eines Klon-Stempels über etwas
 * &lbrack;Layers&rbrack; Beim Einfügen eines Generators direkt auf dem Stapel werden jetzt die Tweak-Werte und der Knotenname ordnungsgemäß festgelegt.
 * &lbrack;Layers&rbrack; Beim Einfügen eines Generators mit &quot;Füllung&quot; wird die Textur ordnungsgemäß in der Auswahl angezeigt
+* &lbrack;Layers&rbrack; Absturz beim Ändern des Ziels einer Füllung beim Zeichnen verhindern
+* &lbrack;Layers&rbrack; Aktualisieren des Eigenschaftenbereichs beim Wechseln von Materialien innerhalb eines Projekts
 * &lbrack;Lokalisierung&rbrack; Zeichenkonformität für Chinesisch in GB 18030
+* &lbrack;Physische Größe&rbrack; Physische Skalierung bei deaktivierter Physische Größe deaktivieren
+* &lbrack;Physische Größe&rbrack; Physische Größe und Eingabegröße beim Ausfüllen editierbar halten
 * &lbrack;Projekt&rbrack; Absturz beim Speichern nach dem Malen auf einem Klon
 * &lbrack;Projekt&rbrack; Sicherstellen, dass Sitzungs- und Projektnamen tatsächlich gespeichert sind
+* &lbrack;Projekt&rbrack; Projekt als geändert markieren, wenn Änderungen während eines Speichervorgangs vorgenommen werden
 * &lbrack;Projekt&rbrack; Absturz beim Speichern einer Baumstruktur verhindern
 * &lbrack;Projekt&rbrack; Das Wiederherstellen eines beschädigten Projekts aus der Datenbank ist wieder möglich.
 * &lbrack;Schnellaktionen&rbrack; Anzeigen des Popups &quot;Bildauswahl&quot;, wenn sich kein Bild im Stapel befindet
@@ -109,10 +125,13 @@ Weitere Informationen [*hier*](https://www.adobe.com/go/substance-3d-sampler-6.1
 * &lbrack;Rendering&rbrack; Beheben von combineNormalAndHeight für ASM-Material
 * &lbrack;Rendering&rbrack; Verwendung von anzeigbaren Texturen mit Vulkan beheben
 * &lbrack;Rendering&rbrack; Baumstruktur als verschmutzt markieren, wenn die eindeutige Verwendungsausgabe geändert wurde
+* &lbrack;Rendering&rbrack; Beibehalten von Material- und Rendereinstellungen beim Wechseln von Meshs
 * &lbrack;Rendering&rbrack; Verwenden Sie die richtige Referenzstruktur, um die zu berechnenden Strukturknoten zu berechnen
+* &lbrack;Skripterstellung&rbrack; Parameter &quot;Kachelung der Textur&quot; in render_Szene anwenden
 * &lbrack;Skripterstellung&rbrack; Nicht blockieren, wenn während eines Exports etwas schief geht
 * &lbrack;Skripterstellung&rbrack; Vergewissern Sie sich, dass import_images() die importierte Ebene zurückgibt
 * &lbrack;Skripterstellung&rbrack; Das Festlegen einer Bildoptimierung für eine Bildelementreferenz schlägt fehl.
+* &lbrack;Skripterstellung&rbrack; Python-Skriptfehler im Protokollbedienfeld anzeigen
 * &lbrack;Skripterstellung&rbrack; get_filters() gibt keine dynamischen Filter zurück
 * &Klammer;Miniatur&Klammer; Beheben potenzieller Absturz beim Generieren einer Miniaturansicht
 * &Klammer;Miniatur&Klammer; Erstellen Sie den Miniaturbildgenerator neu, wenn sich das Layout ändert
@@ -123,7 +142,9 @@ Weitere Informationen [*hier*](https://www.adobe.com/go/substance-3d-sampler-6.1
 * &lbrack;UI&rbrack; Korrigieren von Popup-Rändern beim Export
 * &lbrack;UI&rbrack; Größe des Abschnittstitels anpassen
 * &lbrack;UI&rbrack; Tippfehler in einer Zeichenfolge korrigieren
+* &lbrack;UI&rbrack; Verschieben von Bedienfeldern auf sekundären Bildschirmen auf der linken Seite reparieren
 * &lbrack;UI&rbrack; Linux-Dateidialog verwendet jetzt das GTK-Plugin
+* &lbrack;UI&rbrack; Verhindern, dass Klicks den Schnellzugriff passieren
 * &lbrack;UI&rbrack; Absturz bei der Anzeige von Emojis verhindern
 * &lbrack;UI&rbrack; Umbenennen von .ssa-Dateien in &quot;Adobe Substance 3D Sampler-Archiv&quot; (ohne Version oder Beta)
 * &lbrack;UI&rbrack; Wiederherstellen der flackernden Verzögerung bei Verwendung der Maus
