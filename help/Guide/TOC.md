@@ -2,10 +2,11 @@
 user-guide-title: Substance 3D Sampler
 breadcrumb-title: Substance 3D Sampler
 user-guide-description: Substance 3D Sampler
-source-git-commit: 9baddda65ee90de68988da12b39d7fae21280731
+flush-attempt: please work?
+source-git-commit: 35da2f5756b0bb2ec01fb744ec328a15e12f19e1
 workflow-type: tm+mt
-source-wordcount: '653'
-ht-degree: 15%
+source-wordcount: '623'
+ht-degree: 16%
 ---
 
 # Substance 3D Sampler {#using}
@@ -57,7 +58,7 @@ ht-degree: 15%
     + [Physische Größe](/help/interface/panels/physical-size-panel.md)
     + [Bedienfeld „Veröffentlichte Parameter“](/help/interface/panels/exposed-parameters-panel.md)
     + [Materialvorgaben](/help/interface/panels/material-presets.md)
-    + [Shader-Einstellungsbedienfeld](/help/interface/panels/shader-settings-panel.md)
+    + {hide-from-toc}[Bedienfeld &quot;Shader-Einstellungen&quot;](/help/interface/panels/shader-settings-panel.md)
   + Werkzeuge und Widgets{#tools-and-widgets}
     + [Werkzeuge und Widgets - Übersicht](/help/interface/tools-and-widgets/tools-and-widgets.md)
     + [Schieberegler](/help/interface/tools-and-widgets/sliders.md)
@@ -113,7 +114,7 @@ ht-degree: 15%
     + [Generierung von Kanälen](/help/filters/tools/channels-generation.md)
     + [Kanalschalter](/help/filters/tools/channel-switch.md)
     + [Klon](/help/filters/tools/clone-stamp.md)
-    + {hide-from-toc}[Inhaltsbasierte Füllung](/help/filters/tools/content-aware-fill.md)
+    + [Inhaltsbasierte Füllung](/help/filters/tools/content-aware-fill.md)
     + [Freistellungswerkzeug](/help/filters/tools/crop-tool.md)
     + [Delight - KI-gestützt](/help/filters/tools/delight-ai-powered.md)
     + [Height in AO](/help/filters/tools/height-to-ao.md)
@@ -127,7 +128,7 @@ ht-degree: 15%
     + [Perspektive Transformieren](/help/filters/tools/perspective-correction.md)
     + [Kacheln](/help/filters/tools/tiling.md)
     + [Transformieren](/help/filters/tools/transform.md)
-    + {hide-from-toc}[Malen Warp](/help/filters/tools/paint-warp.md)
+    + [Malen-Verkrümmung](/help/filters/tools/paint-warp.md)
     + [Verformen](/help/filters/tools/warp.md)
     + [Transformieren Verkrümmen](/help/filters/tools/warp-transform.md)
     + [Hochskalieren](/help/filters/tools/upscale.md)
@@ -154,7 +155,7 @@ ht-degree: 15%
     + [Dust](/help/filters/wear-and-finish/dust.md)
     + [Erodieren](/help/filters/wear-and-finish/erode.md)
     + [Metallisierung](/help/filters/wear-and-finish/metal-finish.md)
-    + {hide-from-toc}[Holzfertigstellung](/help/filters/wear-and-finish/wood-finish.md)
+    + [Holzschliff](/help/filters/wear-and-finish/wood-finish.md)
     + [Moos](/help/filters/wear-and-finish/moss.md)
     + [oxidieren](/help/filters/wear-and-finish/oxidate.md)
     + [Farbe](/help/filters/wear-and-finish/paint.md)
@@ -176,9 +177,8 @@ ht-degree: 15%
   + [Als Bitmap verwenden](/help/features-and-workflows/use-as-bitmap.md)
   + [Adobe-Standardmaterial](/help/features-and-workflows/adobe-standard-material.md)
   + [OpenPBR](/help/features-and-workflows/openpbr.md)
-  + [Als Bitmap verwenden](/help/features-and-workflows/base-material.md)
-  + [Generative Workflows](/help/features-and-workflows/generative-workflows.md)
-  + [Leistungsmodus](/help/features-and-workflows/performance-mode.md)
+  + [Basismaterial](/help/features-and-workflows/base-material.md)
+  + {hide-from-toc}[Generative Workflows](/help/features-and-workflows/generative-workflows.md)
   + Erweiterte Materialien{#advanced-materials}
     + [Erstellen erweiterter Material](../features-and-workflows/create-advanced-materials/advanced-materials.md)
     + [Fuzz](../features-and-workflows/create-advanced-materials/fuzz.md)
@@ -198,46 +198,37 @@ ht-degree: 15%
   + [Tajima Exporter Plugin](/help/pipeline-and-integrations/tajima-exporter-plugin.md)
 + Technischer Support{#technical-support}
   + [Technischer Support - Übersicht](/help/technical-support/technical-support.md)
-  + {hide-from-toc}[Leistungsmodus](/help/technical-support/performance-mode.md)
-  + {hide-from-toc}[Modus mit niedriger Spezifikation](/help/technical-support/low-spec-mode.md)
+  + [Leistungsmodus](/help/technical-support/performance-mode.md)
+  + [Modus &quot;Niedrige Spezifikation&quot;](/help/technical-support/low-spec-mode.md)
   + {hide-from-toc}[Fehler melden](/help/getting-started/report-a-bug.md)
   + [Exportieren der Protokolldatei](/help/technical-support/exporting-the-log-file.md)
   + Konfiguration{#configuration}
-    + [Konfigurationsübersicht](/help/technical-support/configuration/configuration.md)
     + [Ermitteln des Installationspfads](/help/technical-support/configuration/retrieving-the-installation-path.md)
     + [Update Checker](/help/technical-support/configuration/update-checker.md)
     + [NVIDIA-Treibereinstellungen](/help/technical-support/configuration/nvidia-driver-settings.md)
     + [3D-Erfassung-Setup unter Linux](/help/technical-support/configuration/3d-capture-set-up-on-linux.md)
-  + Technische Probleme{#technical-issues}
-    + [Übersicht über technische Probleme](/help/technical-support/technical-issues/technical-issues.md)
   + Daten- oder Projektprobleme{#data-or-project-issues}
-    + [Daten- oder Projektprobleme - Übersicht](/help/technical-support/technical-issues/data-or-project-issues/data-or-project-issues.md)
     + [Substance Alchemist-Projekte in Substance 3D Sampler importieren](/help/technical-support/technical-issues/data-or-project-issues/import-substance-alchemist-projects-in-substance-3d-sampler.md)
   + Filterprobleme{#filter-issues}
-    + [Filterprobleme - Übersicht](/help/technical-support/technical-issues/filter-issues/filter-issues.md)
     + [Bild zu Material und Delighter fehlen](/help/technical-support/technical-issues/filter-issues/image-to-material-and-delighter-are-missing.md)
     + [Abbildung zum Material visueller Artefakte](/help/technical-support/technical-issues/filter-issues/image-to-material-visual-artefacts.md)
   + Schnittstellenprobleme{#interface-issues}
-    + [Übersicht über Schnittstellenprobleme](/help/technical-support/technical-issues/interface-issues/interface-issues.md)
     + [Schriftarten werden nicht korrekt angezeigt](/help/technical-support/technical-issues/interface-issues/fonts-are-not-displayed-correctly.md)
     + [Hauptbenutzeroberfläche ist transparent](/help/technical-support/technical-issues/interface-issues/main-interface-is-transparent.md)
   + Leistungsprobleme{#performance-issues}
-    + [Übersicht über Leistungsprobleme](/help/technical-support/technical-issues/performance-issues/performance-issues.md)
     + [Das erstmalige Öffnen des Farbwählers dauert lange](/help/technical-support/technical-issues/performance-issues/color-picker-takes-long-time-to-open-the-first-time.md)
     + [Die Benutzeroberfläche verzögert sich bei der Interaktion mit dem Ebenenstapel oder anderen Elementen](/help/technical-support/technical-issues/performance-issues/interface-lags-when-interacting-with-the-layer-stack-or-other-elements.md)
   + Stabilitätsprobleme{#stability-issues}
-    + [Überblick über Stabilitätsprobleme](/help/technical-support/technical-issues/stability-issues/stability-issues.md)
     + [Absturz beim Exportieren eines Materials](/help/technical-support/technical-issues/stability-issues/crash-when-exporting-a-material.md)
     + [Absturz bei Verwendung des Bildes zu Material oder Delighter](/help/technical-support/technical-issues/stability-issues/crash-when-using-the-image-to-material-or-delighter.md)
   + Startprobleme{#startup-issues}
-    + [Übersicht über Startprobleme](/help/technical-support/technical-issues/startup-issues/startup-issues.md)
     + [Die Anwendung wird unter Linux nicht gestartet](/help/technical-support/technical-issues/startup-issues/application-doesn-t-start-on-linux.md)
     + [Absturz beim Start - Alte OBS-Version](/help/technical-support/technical-issues/startup-issues/crash-at-start-up-old-obs-version.md)
 + Versionshinweise{#release-notes}
   + [Versionshinweise - Übersicht](/help/release-notes/release-notes.md)
   + [Alle Änderungen](/help/release-notes/all-changes.md)
   + [Beta](/help/release-notes/beta-version.md)
-  + {hide-from-toc}[Version 6.1](/help/release-notes/version-6-1.md)
+  + [Version 6.1](/help/release-notes/version-6-1.md)
   + [Version 6.0](/help/release-notes/version-6-0.md)
   + [Version 5.1](/help/release-notes/version-5-1-substance-3d-sampler.md)
   + [Version 5.0](/help/release-notes/version-5-0-substance-3d-sampler.md)

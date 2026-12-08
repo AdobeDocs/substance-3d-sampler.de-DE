@@ -6,9 +6,9 @@ helpx_description: Sampler > Release Notes > All Changes
 title: Alle Änderungen
 user-guide-description: ''
 user-guide-title: ''
-source-git-commit: 275dc218870f111aa99533840a5aea4c3d22f0cf
+source-git-commit: 19e596468a9144ad032ba2a488487fd4582ee5e0
 workflow-type: tm+mt
-source-wordcount: '24964'
+source-wordcount: '26210'
 ht-degree: 0%
 ---
 
@@ -18,16 +18,129 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 ## Version 6
 
+## V6.1 - Versionshinweise
+
+*(Freigegeben: 08. Dezember 2026)*
+
+## Hinzugefügt
+
+* &lbrack;3D-Ansicht&rbrack; Integrierte Meshs mit unterteilten Versionen aktualisieren
+* &lbrack;Anwendung&rbrack; Neue Möglichkeit, Warnungen zu minimalen Hardwareanforderungen zu melden
+* &lbrack;Captis&rbrack; Fügen Sie eine Option hinzu, um zwischen 4 und 8 Polarisationswinkeln zu wählen
+* &lbrack;Captis&rbrack; Erkennen von nicht verbundenen Captis-Geräten
+* &lbrack;Captis&rbrack; Neue Captis-Schnellaktion
+* &lbrack;Inhalt&rbrack; Starter-Element und Mesh-Elemente für die Stickerei aktualisieren
+* &lbrack;Export&rbrack; Fehler beim Export ordnungsgemäß dem Benutzer melden
+* &lbrack;Export&rbrack; Exportvorgabe für unreales Engine 4 aktualisieren (umbenannt in Unreal Engine 5)
+* &lbrack;Performance&rbrack; Asset-Erstellung aus Datei ist jetzt asynchron
+* &lbrack;Performance&rbrack; Arbeitsauslastung vom Hauptthread in Arbeitsthreads verschieben
+* &lbrack;Performance&rbrack; Neuer Leistungsmodus
+* &lbrack;Projekt&rbrack; Benutzer warnen, wenn Speichern des Projekts fehlgeschlagen ist
+* &lbrack;Skripterstellung&rbrack; Neue generate_thumbnail-Methode für Assets und neue Typeigenschaft für Ressourcen
+* &lbrack;Skripterstellung&rbrack; Rendern eines 3D-Ansichtsschnappschusses in eine Datei aus dem Python-Modul
+* &lbrack;UI&rbrack; Durch Klicken auf eine beliebige Stelle in einem Ablagebereich wird das Dateidialogfeld geöffnet
+* &lbrack;UI&rbrack; Linke Tastaturbefehle für die Navigationsleiste zu Werkzeugen (Entzerren, Zuschneiden, Kachelung, transformieren, Reparieren, Farbe, ...)
+* &lbrack;UI&rbrack; Aktualisieren Sie qt-spektrum, um die neuesten Symbole zu erhalten
+
+## Fest
+
+* &lbrack;3D-Ansicht&rbrack; Sofortige UV-Versatz- und Drehungskorrektur, Entfernen der normalen Skalierung für OpenPBR
+* &lbrack;3D-Ansicht&rbrack; Beheben des Hydra-Viewport-Renderings unter Linux
+* &lbrack;3D-Ansicht&rbrack; Absturz verhindern, indem sichergestellt wird, dass während des Löschens des Viewports keine Bühnenbearbeitung erfolgt
+* &lbrack;3D-Ansicht&rbrack; Richtiges Entfernen von Versatz- (Height-)Informationen beim Ändern des angezeigten Elements
+* &lbrack;3D-Ansicht&rbrack; Richtige Aktualisierung des Dokuments beim Löschen von Mesh
+* &lbrack;Analyse&rbrack; Absturz verhindern, wenn das Analytics-SDK nicht initialisiert werden kann
+* &lbrack;Anwendung&rbrack; Sicherstellen, dass die Oberfläche lebendig bleibt, wenn Debuginformationen für dynamische Filter berechnet werden
+* &lbrack;Anwendung&rbrack; Absturz beim Beenden in der Szene beheben
+* &lbrack;Anwendung&rbrack; Beheben eines potenziellen Absturzes beim Löschen eines Assets, während der Asset-Datenbankdienst heruntergefahren wird
+* &lbrack;Anwendung&rbrack; Beheben der Eclair-Abschaltungsressourcen und der Produzentenlebensdauer
+* &lbrack;Anwendung&rbrack; Harden Qt und Pfade zum Herunterfahren von Anwendungen
+* &lbrack;Anwendung&rbrack; Verbesserte Erkennung unterhalb der minimalen Spezifikation mit RAM und VRAM Sicherheitsmargen
+* &lbrack;Anwendung&rbrack; Beibehalten des Batch-Renderers, während ausstehende Cache-Anforderungen abgeschlossen sind
+* &lbrack;Anwendung&rbrack; Absturz durch gleichzeitigen Zugriff auf das Substance-Framework verhindern
+* &lbrack;Anwendung&rbrack; Verhindern eines Absturzes durch Testen des Knotens ist nicht NULL, bevor auf ihn zugegriffen wird
+* &lbrack;Anwendung&rbrack; Absturz verhindern, der durch den Zugriff auf das erste Element eines leeren Vektors verursacht wird
+* &lbrack;Anwendung&rbrack; Absturz in &quot;invalidateVisibleIfs&quot; verhindern
+* &lbrack;Anwendung&rbrack; Verhindern eines Absturzes beim Erstellen von Assets, während der Datenbankdienst heruntergefahren wird
+* &lbrack;Anwendung&rbrack; Rennbedingung bei Ausfahrt verhindern
+* &lbrack;Anwendung&rbrack; Sichern Sie den Cache-Debug-Info-Thread, um einen Absturz zu verhindern
+* &lbrack;Assets&rbrack; Sicherstellen, dass die Ressourcen hinter der rechten Sperre ordnungsgemäß geschützt sind
+* &lbrack;Assets&rbrack; Aktualisieren der Baumsammlungsmodelle im Hauptthread
+* &lbrack;Captis&rbrack; Fehler mit Intensitätswert im manuellen Modus
+* &lbrack;Captis&rbrack; Benutzer dürfen keine Zone auswählen, die größer ist als das Backend erlaubt
+* &lbrack;Kanaleinstellungen&rbrack; Doppeltes Auftreten von SpecularColor in ASM
+* &lbrack;Kanaleinstellungen&rbrack; Die ID einer Verwendung korrigieren, die aus einer Zeichenfolge erstellt wurde
+* &lbrack;Inhalt&rbrack; Problem mit der Deckkraft der Atlas Scatter
+* &lbrack;Inhalt&rbrack; Stickerei Filter fehlt metallic Funktion
+* &lbrack;Inhalt&rbrack; Perforationsfilter korrigieren
+* &lbrack;Inhalt&rbrack; Kategorie des Stilisierungsfilters und einige Korrekturen im Ressourcenfenster korrigieren
+* &lbrack;Inhalt&rbrack; Füllfilter aktualisieren
+* &lbrack;Creative Cloud&rbrack; Pfad zu 3D-Elementen auf dem Creative Cloud fixieren
+* &lbrack;Engine&rbrack; Absturz beim Zugriff auf Engine-Daten verhindern, während der Auftrag abgebrochen wurde
+* &lbrack;Export&rbrack; Hinzufügen von defensivem Code zur Strukturansicht ist nicht NULL.
+* &lbrack;Export&rbrack; Verteidigungscode zur Vermeidung von Abstürzen bei der SBS
+* &lbrack;Export&rbrack; Aktivieren Sie die Ausgabe benutzerdefinierter Verwendungen, auch wenn sie dem Engine bekannt sind.
+* &lbrack;Export&rbrack; Exportvorgaben korrigieren
+* &lbrack;Export&rbrack; Normalen-Map werden in USD als RAW exportiert
+* &lbrack;Export&rbrack; Verwenden Sie beim Exportieren mit einer Vorgabe Ausgabebeschriftungen anstelle von Verwendungszwecken
+* &lbrack;Freigelegte Parameter&rbrack; Freigelegte Parameter in dynamischen Filtern beheben
+* &lbrack;Freigelegte Parameter&rbrack; Aktualisierung des freigelegten Parameters bei Namensänderung beheben
+* &lbrack;Filter&rbrack; Stellen Sie sicher, dass dynamische Filter und Tweak-Identifizierungen bei jeder Ausführung auf jeder Plattform identisch sind.
+* &lbrack;Filter&rbrack; Ausblenden nicht unterstützter Verwendungsmöglichkeiten bei der automatischen Kachelung der Kartenauswahl
+* &lbrack;Layers&rbrack; Durch Ändern der Ebenensichtbarkeit werden Strukturen immer neu erstellt
+* &lbrack;Layers&rbrack; Absturz beim Reduzieren eines Klon-Stempels über etwas
+* &lbrack;Layers&rbrack; Beim Einfügen eines Generators direkt auf dem Stapel werden jetzt die Tweak-Werte und der Knotenname ordnungsgemäß festgelegt.
+* &lbrack;Layers&rbrack; Beim Einfügen eines Generators mit &quot;Füllung&quot; wird die Textur ordnungsgemäß in der Auswahl angezeigt
+* &lbrack;Layers&rbrack; Absturz beim Ändern des Ziels einer Füllung beim Zeichnen verhindern
+* &lbrack;Layers&rbrack; Aktualisieren des Eigenschaftenbereichs beim Wechseln von Materialien innerhalb eines Projekts
+* &lbrack;Lokalisierung&rbrack; Zeichenkonformität für Chinesisch in GB 18030
+* &lbrack;Physische Größe&rbrack; Physische Skalierung bei deaktivierter Physische Größe deaktivieren
+* &lbrack;Physische Größe&rbrack; Physische Größe und Eingabegröße beim Ausfüllen editierbar halten
+* &lbrack;Projekt&rbrack; Absturz beim Speichern nach dem Malen auf einem Klon
+* &lbrack;Projekt&rbrack; Sicherstellen, dass Sitzungs- und Projektnamen tatsächlich gespeichert sind
+* &lbrack;Projekt&rbrack; Projekt als geändert markieren, wenn Änderungen während eines Speichervorgangs vorgenommen werden
+* &lbrack;Projekt&rbrack; Absturz beim Speichern einer Baumstruktur verhindern
+* &lbrack;Projekt&rbrack; Das Wiederherstellen eines beschädigten Projekts aus der Datenbank ist wieder möglich.
+* &lbrack;Schnellaktionen&rbrack; Anzeigen des Popups &quot;Bildauswahl&quot;, wenn sich kein Bild im Stapel befindet
+* &lbrack;Schnellaktionen&rbrack; Behebung von Problemen mit Schnellaktionen; Abbrechen einer Schnellaktion schließt den Schnellstart nicht mehr
+* &lbrack;Schnellaktionen&rbrack; Importieren von Texturen fordert, einige Kanäle zu aktivieren, sollte aber nicht
+* &lbrack;Schnellaktionen&rbrack; Absturz verhindern, wenn eine Schnellaktion nicht geladen werden kann
+* &lbrack;Schnellaktionen&rbrack; Inhalt für Schnellaktionen aktualisieren
+* &lbrack;Rendering&rbrack; Beheben von combineNormalAndHeight für ASM-Material
+* &lbrack;Rendering&rbrack; Verwendung von anzeigbaren Texturen mit Vulkan beheben
+* &lbrack;Rendering&rbrack; Baumstruktur als verschmutzt markieren, wenn die eindeutige Verwendungsausgabe geändert wurde
+* &lbrack;Rendering&rbrack; Beibehalten von Material- und Rendereinstellungen beim Wechseln von Meshs
+* &lbrack;Rendering&rbrack; Verwenden Sie die richtige Referenzstruktur, um die zu berechnenden Strukturknoten zu berechnen
+* &lbrack;Skripterstellung&rbrack; Parameter &quot;Kachelung der Textur&quot; in render_Szene anwenden
+* &lbrack;Skripterstellung&rbrack; Nicht blockieren, wenn während eines Exports etwas schief geht
+* &lbrack;Skripterstellung&rbrack; Vergewissern Sie sich, dass import_images() die importierte Ebene zurückgibt
+* &lbrack;Skripterstellung&rbrack; Das Festlegen einer Bildoptimierung für eine Bildelementreferenz schlägt fehl.
+* &lbrack;Skripterstellung&rbrack; Python-Skriptfehler im Protokollbedienfeld anzeigen
+* &lbrack;Skripterstellung&rbrack; get_filters() gibt keine dynamischen Filter zurück
+* &Klammer;Miniatur&Klammer; Beheben potenzieller Absturz beim Generieren einer Miniaturansicht
+* &Klammer;Miniatur&Klammer; Erstellen Sie den Miniaturbildgenerator neu, wenn sich das Layout ändert
+* &lbrack;UI&rbrack; Wenn Sie das Element ändern, kann die Height-Skalierung auf den maximalen Wert des Schiebereglers gesetzt werden
+* &lbrack;UI&rbrack; Beim Zeichnen in einer Textur wird die Auswahl der Textur in Echtzeit aktualisiert
+* &lbrack;UI&rbrack; Wenn Sie den Vollbildmodus aufrufen, während Sie nicht maximiert sind, wird jetzt das gesamte Fenster ausgefüllt
+* &lbrack;UI&rbrack; Fehlerhafte Verknüpfung zum Substance Magazine beheben
+* &lbrack;UI&rbrack; Korrigieren von Popup-Rändern beim Export
+* &lbrack;UI&rbrack; Größe des Abschnittstitels anpassen
+* &lbrack;UI&rbrack; Tippfehler in einer Zeichenfolge korrigieren
+* &lbrack;UI&rbrack; Verschieben von Bedienfeldern auf sekundären Bildschirmen auf der linken Seite reparieren
+* &lbrack;UI&rbrack; Linux-Dateidialog verwendet jetzt das GTK-Plugin
+* &lbrack;UI&rbrack; Verhindern, dass Klicks den Schnellzugriff passieren
+* &lbrack;UI&rbrack; Absturz bei der Anzeige von Emojis verhindern
+* &lbrack;UI&rbrack; Umbenennen von .ssa-Dateien in &quot;Adobe Substance 3D Sampler-Archiv&quot; (ohne Version oder Beta)
+* &lbrack;UI&rbrack; Wiederherstellen der flackernden Verzögerung bei Verwendung der Maus
+* &lbrack;UI&rbrack; Kleine Korrekturen im Dialogfeld &quot;Neues Material erstellen&quot;
+
 ### **6.0.4**
 
 *(Freigegeben: 24. September 2026)*
 
-**Geändert**
-[Engine] Aktualisieren des Substance Engine auf 9.6.1
+**Geändert**&lbrack;Engine&rbrack; Update Substance Engine auf 9.6.1
 
-**Fest**
-[Ebenen]-Absturz beim Hinzufügen eines Bildes zur Relief-Maske
-[Sicherheits] - Allgemeine Korrekturen
+**Fest**&lbrack;Layers&rbrack; Absturz beim Hinzufügen eines Relief zu einer Bildmaske &lbrack;Security&rbrack; Allgemeine Fehlerbehebungen
 
 ### **6.0.3**
 
@@ -35,7 +148,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-[Rendern] Stellen Sie einen temporären Workaround für fehlerhafte NVIDIA-Treiber wieder her.
+&lbrack;Rendering&rbrack; Wiederherstellen einer temporären Problemumgehung für fehlerhafte NVIDIA-Treiber
 
 ### **6.0.2**
 
@@ -112,19 +225,19 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Umbenennen der Kopfzeile einer Eingabeebene oder der Platzhalterebenen ist untersagt
 * &lbrack;Layers&rbrack; Verhindern von Absturz beim Einfügen von Ebenen aufgrund eines baumelnden Zeigers
 * &lbrack;Layers&rbrack; Falsche Anzahl von Bildern im flachen Ebenennamen
-* &lbrack;Lokalisierung&rbrack; Stellen Sie sicher, dass Vorgabennamen beim Wechseln der Sprachen aktualisiert werden.
+* &lbrack;Lokalisierung&rbrack; Stellen Sie sicher, dass die Vorgabenamen beim Wechseln der Sprachen aktualisiert werden.
 * &lbrack;Lokalisierung&rbrack; Mehrere Übersetzungsprobleme im Ressourcenbereich
 * &lbrack;Lokalisierung&rbrack; Schnellaktionen - Kategorien Lokalisierungsprobleme
 * &lbrack;Performance&rbrack; Laden von Änderungen nur im geöffneten Abschnitt
 * &lbrack;Voreinstellungen&rbrack; Das Löschen des Voreinstellungs-Cache-Pfads wird auf den vorherigen Wert zurückgesetzt
 * &lbrack;Rendering&rbrack; Speicherverlust bei Verwendung des Pfadverfolgung
 * &lbrack;Rendering&rbrack; Löschen von Texturen verhindern, solange Vulkan noch auf sie zugreifen kann
-* &lbrack;Rendering&rbrack; Die Texturdrehung wurde nicht von 0-1 auf 0-360 konvertiert.
+* &lbrack;Rendering&rbrack; Die Drehung der Textur wurde nicht von 0-1 auf 0-360 konvertiert.
 * &lbrack;Skripterstellung&rbrack; Entfernen nicht vorhandener Klassen aus der Python-Dokumentation
 * &lbrack;Skripterstellung&rbrack; selectedAsset gibt Keine zurück, wenn kein ausgewähltes Asset vorhanden ist
-* &lbrack;Extras&rbrack; Durch das Zurücksetzen eines Texturwerts wird das Malen beendet und die Patch-Ansicht gelöscht.
+* &lbrack;Extras&rbrack; Durch das Zurücksetzen eines Werts für die Textur wird das Malen beendet und die Patch-Ansicht gelöscht.
 * &lbrack;UI&rbrack; Schließen Sie die Abschnitte im Eigenschaftenfenster nicht, wenn etwas geändert wird
-* &lbrack;UI&rbrack; Sichtbares Farb-Tweak-Label beim Bewegen des Mauszeigers nicht sichtbar
+* &lbrack;UI&rbrack; Gelegt Farbanpassungsbeschriftung ist beim Bewegen des Mauszeigers nicht sichtbar
 * &lbrack;UI&rbrack; Verhalten &quot;Responsive&quot; für Elementliste korrigieren
 * &lbrack;UI&rbrack; Bindungsschleife in der QuickInfo für AssetItem reparieren
 * &lbrack;UI&rbrack; Doppelklick auf ausgewählte Vorgabengruppe korrigieren
@@ -296,7 +409,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Captis&rbrack; Fehlende Lokalisierung in einigen Schritten des Assistenten
 * &lbrack;Captis&rbrack; Möglicher Absturz beim Beenden bei Verwendung von Captis
 * &lbrack;Captis&rbrack; Das Scannen funktioniert nicht, wenn auf dem Gerät Kalibrierungsdateien fehlen
-* &lbrack;Filter&rbrack; Die Pinselvorschau bei Verwendung des Kopierstempelfilters kann je nach Struktur und Pinselgröße falsch sein
+* &lbrack;Filter&rbrack; Die Pinselvorschau bei Verwendung des Klon-Stempelfilters kann je nach Textur und Pinselgröße falsch sein
 * &lbrack;Filter&rbrack; Fehlerhafte Ausgabegröße nach Verwendung des Filters &quot;Hochskalieren&quot;
 * &lbrack;Filter&rbrack; Fehlende Symbole für Umgebungsdrehung und Stilisierungsfilter
 * &lbrack;Filter&rbrack; Die Aktualisierung einiger Filter kann zu falschem Rendering führen
@@ -310,11 +423,11 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;UI&rbrack; Asset-Vorschau beim Hovern wird möglicherweise nicht angezeigt
 * &lbrack;UI&rbrack; Durch Klicken auf die Schaltfläche Auf Standardwert zurücksetzen können einige der Steuerelemente beschädigt werden
 * &lbrack;UI&rbrack; Fehlermeldungen werden beim Wechseln von Projekten nicht gelöscht
-* &lbrack;UI&rbrack; Stellen Sie sicher, dass der Materialname im Bedienfeld &quot;Viewport &amp; Eigenschaften&quot; leer ist, wenn kein Element vorhanden ist.
+* &lbrack;UI&rbrack; Stellen Sie sicher, dass der Name des Materials im Bereich Viewport und Eigenschaften leer ist, wenn kein Element vorhanden ist
 * &lbrack;UI&rbrack; Die Schaltfläche &quot;Auf Standardwert zurücksetzen&quot; für den Parameter &quot;Point of View&quot; funktioniert nicht
 * &lbrack;UI&rbrack; Schaltflächenüberlappung auf Standardwert zurücksetzen
 * &lbrack;UI&rbrack; Einige Schaltflächen sind nicht anklickbar, wenn ein Bedienfeld abgedockt ist
-* &lbrack;UI&rbrack; Texturbearbeitung - V-Parameter teilweise ausgeblendet in den Anzeigeeinstellungen und der 3D-Ansicht
+* &lbrack;UI&rbrack; Textur-Kachel V Parameter teilweise ausgeblendet in Anzeigeeinstellungen und 3D-Ansicht
 
 **Entfernt:**
 
@@ -363,12 +476,12 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 * &lbrack;Anwendung&rbrack; Schaltfläche &quot;Zurück&quot; auf der Startseite ist defekt
 * &lbrack;Anwendung&rbrack; Sampler wird manchmal nicht gestartet, wenn beschädigte Daten aus früheren Versionen auf der Festplatte vorhanden sind
-* &lbrack;Anwendung&rbrack; Das importierte Bild wird nicht im Darstellungsfenster oder im Ebenenstapel angezeigt
+* &lbrack;Anwendung&rbrack; Das importierte Bild wird nicht im Viewport oder im Ebenenstapel angezeigt
 * &lbrack;Captis&rbrack; Das Feld &quot;Captivate IP-Adresse&quot; bleibt auch nach dem Neustart von Sampler leer.
 * &lbrack;Captis&rbrack; Die Vorschau der Live-Kamera funktioniert nur, wenn die Anwendungssprache auf Englisch festgelegt ist
 * &lbrack;Export&rbrack; Absturz beim Export &blbrack;Layers&rbrack; Das Malen funktioniert manchmal nicht in zuvor gespeicherten Projekten
 * &lbrack;Layers&rbrack; Sampler aktualisiert manchmal alle Texturen, wenn nur ein Kanal aktualisiert wird
-* &lbrack;Layers&rbrack; Nach dem Upgrade auf 5.0.x können keine Materialüberblendungen im Ebenenstapel verwendet werden
+* &lbrack;Layers&rbrack; Nach dem Upgrade auf 5.0.x können keine Material-Überblendungen im Ebenenstapel verwendet werden
 * &lbrack;Layers&rbrack; Durch die Aktualisierung eines Projekts mit einer vorherigen Image-to-Material-Version (AI) wird das Material komplett schwarz.
 * &lbrack;Layers&rbrack; Wenn Sie versuchen, ein nicht unterstütztes Bild zu importieren, erstellt Sampler eine fehlerhafte Ebene
 * &lbrack;Skripterstellung&rbrack; Ein Teil der Python-API funktioniert nicht mit einem leeren Projekt
@@ -383,19 +496,19 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Anwendung&rbrack; Aktualisierte Grafiktreiber-Kompatibilitätsliste
 * &lbrack;Captis&rbrack; Popup anzeigen, wenn die Verwendung von HP Z Captis durch Betriebssystemrichtlinien blockiert wird
 * &lbrack;Schnellaktionen&rbrack; Erklären, warum eine Schnellaktion in einer QuickInfo deaktiviert ist
-* &lbrack;UI&rbrack; UI-Styling für Absturzberichtsfenster
+* &lbrack;UI&rbrack; UI-Styling für Absturz-Berichtsfenster
 * &lbrack;UI&rbrack; Wenn du in die Zwischenablage kopierst, gib einen Hinweis an, dass der Vorgang abgeschlossen wurde
 
 **Fest:**
 
-* &lbrack;2D Ansicht&rbrack; Der Belichtungsregler hat keine Wirkung, wenn die sphärische Projektion deaktiviert ist
-* &lbrack;2D Ansicht&rbrack; Durch Malen außerhalb der Textur wird ein eingestellter Strich erstellt
-* &lbrack;2D Ansicht&rbrack; Die Belichtungstaste hat keine QuickInfo.
-* &lbrack;2D Ansicht&rbrack; Das Zoomen auf der Seite eines nicht quadratischen Bildes folgt nicht der Maus
+* &lbrack;2D-Ansicht&rbrack; Der Belichtungsregler hat keine Wirkung, wenn die sphärische Projektion deaktiviert ist
+* &lbrack;2D-Ansicht&rbrack; Durch Malen außerhalb der Textur wird ein eingestellter Strich erstellt
+* &lbrack;2D-Ansicht&rbrack; Die Belichtungstaste hat keine QuickInfo.
+* &lbrack;2D-Ansicht&rbrack; Das Zoomen auf der Seite eines nicht quadratischen Bildes folgt nicht der Maus
 * &lbrack;3D-Erfassung&rbrack; 3D-Erfassung funktioniert nicht unter Windows 11 24H2
 * &lbrack;3D-Erfassung&rbrack; Absturz, wenn wir Sampler während des Mesh-Wiederherstellungsschritts beenden
 * &lbrack;3D-Ansicht&rbrack; Die Rechenzeit wird manchmal als 0ms angezeigt
-* &lbrack;3D-Ansicht&rbrack; Wenn Sie die Projektion von orthografisch in perspektivisch ändern, wird das Viewport grau.
+* &lbrack;3D-Ansicht&rbrack; Wenn Sie die Projektion von orthografisch in Perspektive ändern, wird der Viewport grau.
 * &lbrack;Anwendung&rbrack; Absturz beim Start beim Überprüfen der GPU-Funktionen
 * &lbrack;Anwendung&rbrack; Absturz während der Installation
 * &lbrack;Anwendung&rbrack; Absturz beim Beenden nach Rechtsklick auf ein Metadatenfeld
@@ -489,7 +602,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-* &lbrack;Layers&rbrack; Das Malen von Graustufenmasken funktioniert nicht, was sich auf Werkzeuge wie Kopierstempel, Formverkrümmung und inhaltsbasierte Füllung auswirkt
+* &lbrack;Layers&rbrack; Das Malen von Graustufenmasken funktioniert nicht, was sich auf Tools wie Klon Stamp, Malen Warp und inhaltsbasierte Füllung auswirkt
 
 ### **4.5.0 GRUYERE**
 
@@ -497,18 +610,18 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Hinzugefügt**
 
-* &lbrack;Interoperabilität&rbrack; Materialien an UE5, Blender, Maya, 3DsMax Unity senden
-* &lbrack;Inhalt&rbrack; Neue Texturgenerator-Kategorie - Verläufe
+* &lbrack;Interoperabilität&rbrack; Senden von Materialien an UE5, Blender, Maya, 3DsMax Unity
+* &lbrack;Inhalt&rbrack; Neue Generatorkategorie Textur - Farbverläufe
 * &lbrack;Inhalt&rbrack; HDRI-Werkzeug - Neuer Umgebungsdrehungsfilter
 
 **Fest:**
 
-* &lbrack;Verfügbare Parameter&rbrack; Das Freigeben von .sbsar-Eingabewerten funktioniert nicht
-* &lbrack;Layers&rbrack; Grundfarbe wird bei Graustufenbildern rot
+* &lbrack;Freigelegte Parameter&rbrack; Legend .sbsar-Eingabewerte funktionieren nicht
+* &lbrack;Layers&rbrack; Grundfarbe wird rot mit Graustufenbildern
 * &lbrack;Rendering&rbrack; In Farbkanälen verwendete Graustufenbilder weisen einen falschen Farbraum auf
 * &lbrack;Skripterstellung&rbrack; Bei Verwendung einer Exportvorgabe werden die erwarteten Kanäle möglicherweise nicht exportiert.
-* &lbrack;Inhalt&rbrack; Dirt - Durch Anwenden eines Dirt-Filters über dem Bild auf Material wird eine schwarze Normalität erzeugt.
-* &lbrack;Inhalt&rbrack; Relief - Die Skalierung eines Musters im Relief-Filter ist nicht linear zwischen 0 und 1
+* &lbrack;Inhalt&rbrack; Dirt - Wenn Sie einen Dirt-Filter über dem Bild auf Material anwenden, wird eine schwarze Normalität erzeugt
+* &lbrack;Inhalt&rbrack; Relief - Die Skalierung eines Musters im Relief-Filter verläuft nicht linear zwischen 0 und 1.
 * &lbrack;Inhalt&rbrack; Kachel erstellen - Verbesserte Konsistenz von Normal- und Heights
 
 ### **4.4.1 FONDUE**
@@ -544,7 +657,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Inhalt&rbrack; Textur-Generatoren haben unscharfe Miniaturen
 * &lbrack;Export&rbrack; Aus einem importierten Bild generierter Deckkraftkanal bricht beim Exportieren von .sbs/.sbsar ab
 * &lbrack;Filter&rbrack; Hochskalieren kann je nach Eingabeebene zu Abstürzen führen
-* &lbrack;Generative KI&rbrack; Mögliche Abstürze beim Empfangen unerwarteter Ergebnisse vom Dienst
+* &lbrack;Generative KI&rbrack; Mögliche Absturz beim Empfangen unerwarteter Ergebnisse vom Dienst
 * &lbrack;Skripterstellung&rbrack; Absturz beim automatischen Laden eines Plug-ins aus der Umgebungsvariablen
 * &lbrack;Skripterstellung&rbrack; Möglicher Absturz beim Zuweisen der Ausgabenutzung mit der API
 
@@ -634,14 +747,14 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Anwendung&rbrack; Verbesserung der Darstellung veralteter Assets
 * &lbrack;Skripterstellung&rbrack; Neue Funktionen asset.documentResolution() und asset.setDocumentResolution()
 * &lbrack;Skripterstellung&rbrack; Neue Funktion select_asset()
-* &lbrack;Skripterstellung&rbrack; Python-API für Texturgeneratoren
+* &lbrack;Skripterstellung&rbrack; Python-API für Textur-Generatoren
 * &lbrack;Skripterstellung&rbrack; get_project_assets() gibt jetzt 3D-Objekte zurück
 * &lbrack;UI&rbrack; Die Größe der Miniaturansichten von Elementen kann im Bedienfeld &quot;Elemente&quot; geändert werden
 * &lbrack;UI&rbrack; Aktualisierte Viewport-Anzeigesymbole
 
 **Fest:**
 
-* &lbrack;2D Ansicht&rbrack; Zoom mit Mausrad ist bei 244 % blockiert
+* &lbrack;2D-Ansicht&rbrack; Zoom mit Mausrad ist bei 244 % blockiert
 * &lbrack;Anwendung&rbrack; Absturz beim Start bei der Initialisierung der Grafik-API
 * &lbrack;Anwendung&rbrack; Absturz, wenn der Projektname das Zeichen # enthält
 * &lbrack;Anwendung&rbrack; Möglicher Absturz beim Öffnen eines alten Projekts
@@ -665,7 +778,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 * &lbrack;3D-Erfassung&rbrack; 3D-Erfassungen sind jetzt unter Windows 5 % bis 10 % schneller
 * &lbrack;3D-Erfassung&rbrack; Verbessern der Mesh-Bereinigung vor der Dezimierung
-* &lbrack;Motor&rbrack; Substance Engine auf Version 9.0.3 aktualisieren
+* &lbrack;Engine&rbrack; Substance Engine auf Version 9.0.3 aktualisieren
 * &lbrack;Layers&rbrack; Inhaltsbasierte Füllung: Upstream-Update, verschiedene Fehlerbehebungen für Anwendungsfälle und Linux-Unterstützung
 
 **Fest:**
@@ -705,7 +818,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Bilder können in den Bildimportebenen hinzugefügt werden.
 * &lbrack;Layers&rbrack; Bilder können in den Bildimportebenen entfernt werden.
 * &lbrack;Layers&rbrack; Ungültige Ebenen können jetzt gelöscht werden.
-* &lbrack;2D Ansicht&rbrack; Umschalt+C Tastaturbefehl zum Zurückblättern der Kanäle
+* &lbrack;2D-Ansicht&rbrack; Umschalt+C Tastaturbefehl zum Zurückblättern der Kanäle
 * &lbrack;3D-Erfassung&rbrack; Warntoast anzeigen, wenn Benutzer weniger als 20 Bilder importieren
 * &lbrack;Anwendung&rbrack; Neue Voreinstellungen zum Festlegen des Standardwerts für die Kachelung der Material-Textur
 * &lbrack;Onboarding&rbrack; Aktualisierte Tutorial-Benutzeroberfläche für Bild-zu-Material (AI) und Hochskalieren
@@ -718,15 +831,15 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Absturz beim Hinzufügen oder Anpassen des Freistellungsfilters
 * &lbrack;Layers&rbrack; Wenn der Zuschneidebereich quadratisch ist, führt dies zu einer falschen Auflösung der Material-Ausgabe
 * &lbrack;Layers&rbrack; Die Ausgaben verschwinden manchmal, wenn mehrere Ebenen deaktiviert sind
-* &lbrack;Layers&rbrack; Der Render-Cache wird mit den Filtern &quot;Bild zu Material&quot; (AI) und &quot;Hochskalieren&quot; möglicherweise nicht ordnungsgemäß ungültig
+* &lbrack;Layers&rbrack; Der Render-Cache wird möglicherweise mit den Filtern &quot;Bild zu Material&quot; (AI) und &quot;Hochskalieren&quot; nicht ordnungsgemäß ungültig
 * &lbrack;Layers&rbrack; Hochskalierungsfilter kann nicht hinzugefügt werden, wenn Sie im Warnpopup &quot;Diese Meldung nicht mehr anzeigen&quot; auswählen
 * &lbrack;Layers&rbrack; Das Bild kann nach der Änderung nicht im Stickereifilter wiederhergestellt werden
 * &lbrack;Export&rbrack; Die exportierte Normalen-Map-Auflösung ändert sich, wenn das normale Format geändert wird
 * &lbrack;Export&rbrack; Entfernen Sie das Dateinamensuffix &quot;\_environment&quot; beim Exportieren einer Umgebung
 * &lbrack;Export&rbrack; Eine .sbsar-Datei kann nicht exportiert werden, wenn sich eine Verkrümmungsebene im Ebenenstapel befindet und Transformieren wird
-* &lbrack;2D Ansicht&rbrack; &quot;An Bildschirm anpassen&quot; funktioniert nicht, wenn sich die Auflösung ändert
+* &lbrack;2D-Ansicht&rbrack; &quot;An Bildschirm anpassen&quot; funktioniert nicht, wenn sich die Auflösung ändert
 * &lbrack;Anwendung&rbrack; Nachdem das Anwendungsfenster während der Berechnung geschlossen wurde, kann der Anwendungsprozess noch ausgeführt werden
-* &lbrack;Anwendung&rbrack; Absturz beim Beenden
+* &lbrack;Anwendung&rbrack; Absturz beim Ausstieg
 * &lbrack;Anwendung&rbrack; Render-Cache beim Umschalten GPU-beschleunigter neuronaler Netzwerke ungültig
 * &lbrack;Skripterstellung&rbrack; Das Benennen eines Plug-ins als vorhandener Bedienfeldname führt zu unerwarteten Verhalten
 * &lbrack;UI&rbrack; Wenn Sie auf ein Element mit einer QuickInfo klicken, wird die QuickInfo bis zum Neustart ausgeblendet
@@ -768,7 +881,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Skripterstellung&rbrack; Der Bild-Import-API wurden die Optionen &quot;Zuschneiden&quot;, &quot;Hochskalieren&quot; und &quot;Dokumentgröße&quot; hinzugefügt
 * &lbrack;Onboarding&rbrack; Neue Tutorials
 * &lbrack;Onboarding&rbrack; Aktualisieren des Begrüßungsbildschirms und des Inhalts der neuen Bildschirme
-* &lbrack;Motor&rbrack; Substance Engine auf Version 9.0.1 aktualisieren
+* &lbrack;Engine&rbrack; Substance Engine auf Version 9.0.1 aktualisieren
 
 **Fest:**
 
@@ -777,7 +890,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Anwendung&rbrack; Absturz beim Duplizieren eines Elements im Projektfenster
 * &lbrack;Anwendung&rbrack; Absturz beim Wechseln von Elementen im Projektfenster
 * &lbrack;Inhalt&rbrack; Das Malen einer benutzerdefinierten Maske für den Snow-Filter funktioniert nicht richtig
-* &lbrack;Verfügbare Parameter&rbrack; Änderungen an freigelegten Parametern können beim Wechseln von Materialien verloren gehen
+* &lbrack;Freigelegte Parameter&rbrack; Änderungen an freigelegten Parametern können beim Wechseln von Materialien verloren gehen
 * &lbrack;Interoperabilität&rbrack; Das Senden eines Materials aus dem Exportbedienfeld kann zu einem Absturz führen
 * &lbrack;Layers&rbrack; Inhaltsbasierte Füllung wird nicht mehr berechnet, wenn von einem einzelnen Bildeingang zu einem Material-Eingang gewechselt wird
 * &lbrack;Layers&rbrack; Absturz nach dem Duplizieren eines Umgebungslichts, das ein Material enthält
@@ -785,11 +898,11 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Manchmal wird ein Drehfeld auf einer inaktiven Ebene angezeigt
 * &lbrack;Layers&rbrack; Manchmal funktioniert das Ändern der Ausgabenutzung eines Bildes in einer Bildimportebene nicht
 * &lbrack;Layers&rbrack; Tippfehler im Fenster &quot;Erstellungsvorlage&quot;
-* &lbrack;UI&rbrack; 3D-Ansichtsport-Onboarding-QuickInfo hat Fokusprobleme
+* &lbrack;UI&rbrack; 3D-Viewport-Onboarding-QuickInfo hat Fokusprobleme
 * &lbrack;UI&rbrack; Der Bildname kann überlaufen, wenn der Dateiname zu lang ist
 * &lbrack;UI&rbrack; Geringfügige Probleme mit dem Layout der Pinselsymbolleiste bei Verwendung des Radiergummis
 * &lbrack;UI&rbrack; Zeichenfolgen werden in einigen Sprachen im Bedienfeld &quot;Anzeigeeinstellungen&quot; abgeschnitten
-* &lbrack;UI&rbrack; Wenn die QuickInfo für das Ansichtsfenster angezeigt wird, wird durch Drücken der Leertaste ein neues Projekt erstellt.
+* &lbrack;UI&rbrack; Wenn die QuickInfo für den Viewport angezeigt wird, wird durch Drücken der Leertaste ein neues Projekt erstellt.
 
 ### **4.1.2 CANNOLI**
 
@@ -805,14 +918,14 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Hinzugefügt**
 
-* &lbrack;Motor&rbrack; Substance Engine auf Version 9.0 aktualisieren
+* &lbrack;Engine&rbrack; Substance Engine auf Version 9.0 aktualisieren
 * &lbrack;Interoperabilität&rbrack; 3D-Objekte an Stager und Painter senden
 
 **Fest:**
 
-* &lbrack;3D-Erfassung&rbrack; Anwendungen stürzt ab, wenn der 3D-Erfassung-Renderer fehlschlägt
+* &lbrack;3D-Erfassung&rbrack; Anwendungs-Absturz, wenn der 3D-Erfassung-Renderer fehlschlägt
 * &lbrack;3D-Erfassung&rbrack; Absturz, wenn ein Bild nicht geladen werden kann
-* &lbrack;3D-Erfassung&rbrack; Absturz beim Erreichen des Schritts &quot;Gitterrekonstruktion&quot;
+* &lbrack;3D-Erfassung&rbrack; Absturz beim Erreichen des Mesh-Rekonstruktionsschritts
 * &lbrack;3D-Erfassung&rbrack; Absturz beim Ändern der Größe des Begrenzungsrahmens
 * &lbrack;3D-Erfassung&rbrack; Beim Importieren von Masken, die der Konvention folgen, wird die Maske nicht ordnungsgemäß zugewiesen.
 * &lbrack;3D-Erfassung&rbrack; Renderfehler beim Anpassen des Begrenzungsrahmens
@@ -822,8 +935,8 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Anwendung&rbrack; Absturz beim Duplizieren eines umbenannten Materials
 * &lbrack;Anwendung&rbrack; Absturz beim Öffnen eines älteren .alch-Projekts ohne seinen Abhängigkeitsordner
 * &lbrack;Anwendung&rbrack; Absturz beim Anschließen/Abziehen eines Bildschirms, Computer geht in den Ruhemodus oder wird remote aufgerufen
-* &lbrack;Anwendung&rbrack; Abstürze und Speicherlecks im Zusammenhang mit der Verwaltung nicht dauerhafter Elemente
-* &lbrack;Export&rbrack; Die Auswahl des Materialformats für 3D-Objektdateitypen, in die Texturen eingebettet oder referenziert werden, sollte deaktiviert sein.
+* &lbrack;Anwendung&rbrack; Absturz und Speicherlecks im Zusammenhang mit der Verwaltung nicht dauerhafter Assets
+* &lbrack;Export&rbrack; Das Auswählen des Material-Formats für 3D-Objektdateitypen, die Texturen einbetten oder referenzieren, sollte deaktiviert sein.
 * &lbrack;Export&rbrack; Absturz, wenn beim Exportieren von 3D-Objekten ein Fehler auftritt
 * &lbrack;Export&rbrack; Absturz beim Exportieren einer .sbs/.sbsar-Datei
 * &lbrack;Export&rbrack; Absturz beim Importieren einer benutzerdefinierten Vorgabe, die dieselbe Bezeichnung, aber nicht denselben Dateinamen aufweist
@@ -832,8 +945,8 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Export&rbrack; Das Namenstextfeld funktioniert beim erneuten Fokussieren nicht
 * &lbrack;Export&rbrack; &quot;Kachelung beibehalten&quot; funktioniert beim Exportieren einer Image-to-Material-Ebene (AI-gestützt) in eine SBS-/.sbsar-Datei-Datei nicht
 * &lbrack;Export&rbrack; Beim Exportieren von gltf und Ersetzen von Dateien ist die Liste der zu ersetzenden Dateien nicht korrekt
-* &lbrack;Verfügbare Parameter&rbrack; Zufällige Seed-Dateien funktionieren nicht in exportierten .sbs/.sbsar-Dateien
-* &lbrack;Layers&rbrack; Die inhaltsbasierte Füllung stürzt manchmal ab, wenn sie zum zweiten Mal hinzugefügt wird
+* &lbrack;Freigelegte Parameter&rbrack; Zufällige Seed-Dateien funktionieren nicht in exportierten .sbs/.sbsar-Dateien
+* &lbrack;Layers&rbrack; Beim zweiten Hinzufügen von inhaltsbasierten Füllungen treten manchmal Absturz auf
 * &lbrack;Layers&rbrack; Absturz beim Berechnen eines Ebenenstapels
 * &lbrack;Layers&rbrack; Disk-Cache für Image-to-Material (AI) funktioniert nicht
 * &lbrack;Layers&rbrack; Möglicher Absturz beim Anpassen einer Ebene
@@ -849,29 +962,29 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Hinzugefügt:**
 
 * &lbrack;Inhalt&rbrack; Neuer Stickereifilter
-* &lbrack;Inhalt&rbrack; Neuer Farbverkrümmungsfilter
+* &lbrack;Inhalt&rbrack; Neuer Malen-Verkrümmungsfilter
 * &lbrack;UI&rbrack; Exportoption &quot;Datei&quot; hinzufügen
 * &lbrack;3D-Erfassung&rbrack; Schaltfläche &quot;Zurück&quot; ist jetzt für den Ausrichtungsschritt verfügbar
 * &lbrack;3D-Erfassung&rbrack; Bilder behandeln JPEG EXIF-Ausrichtung
-* &lbrack;3D-Erfassung&rbrack; Scripting - Neue dataset_info.camera-Eigenschaft
+* &lbrack;3D-Erfassung&rbrack; Scripting - Neue Eigenschaft dataset_info.Kamera
 * &lbrack;3D-Erfassung&rbrack; Unterstützung für Linux hinzufügen (siehe Dokumentation)
 * &lbrack;3D-Erfassung&rbrack; Lesezugriff der importierten Bilder überprüfen
-* &lbrack;Onboarding&rbrack; Lernen - 2 neue Tutorials (Sticken und Malen verformen)
+* &lbrack;Onboarding&rbrack; Lernen - 2 neue Tutorials (Stickerei und Malen-Verkrümmung)
 * &lbrack;Onboarding&rbrack; Aktualisierter Inhalt zu neuen Funktionen
 
 **Fest:**
 
-* &lbrack;3D-Erfassung&rbrack; Kameraposition beim Ändern der Version beibehalten
+* &lbrack;3D-Erfassung&rbrack; Beim Ändern der Kamera die Versionsposition beibehalten
 * &lbrack;3D-Erfassung&rbrack; Alle Gruppen eines Objekts in einem Objekt zusammenführen
-* &lbrack;3D-Erfassung&rbrack; Generierte Gitter in Original umbenannt
+* &lbrack;3D-Erfassung&rbrack; Generierte Mesh in Original umbenannt
 * &lbrack;Anwendung&rbrack; Absturz beim Generieren der Miniaturansicht eines nicht vorhandenen Bildes
 * &lbrack;Assets&rbrack; Das Papierkorbsymbol im Bedienfeld &quot;Elemente&quot; hat keine Wirkung
-* &lbrack;Inhalt&rbrack; Das Aktualisieren von Filtern mit Materialsteckplätzen funktioniert nicht wie erwartet
-* &lbrack;Export&rbrack; Mögliche Abstürze beim Exportieren eines Assets mit bestimmten Filtern
+* &lbrack;Inhalt&rbrack; Das Aktualisieren von Filtern mit Material-Steckplätzen funktioniert nicht wie erwartet
+* &lbrack;Export&rbrack; Möglicher Absturz beim Exportieren eines Assets mit bestimmten Filtern
 * &lbrack;Export&rbrack; SBS/SBSAR-Export - Bildimportebenen hatten Priorität vor Bildparametern
 * &lbrack;Export&rbrack; Die UE4-Exportvorgabe funktioniert nicht mit PNG
-* &lbrack;Layers&rbrack; Absturz beim gleichzeitigen Ablegen eines Materials und eines Filters aus dem Betriebssystem-Explorer
-* &lbrack;Layers&rbrack; Absturz beim Ziehen einer SBSAR-Datei mit einer Bilddatei
+* &lbrack;Layers&rbrack; Absturz beim Ablegen eines Materials und eines Filters gleichzeitig aus dem Explorer des Betriebssystems
+* &lbrack;Layers&rbrack; Absturz beim Ziehen einer Sbsar-Datei mit einer Bilddatei
 * &lbrack;Layers&rbrack; Der Kanal für die Deckkraft der Stickerei kann vollständig weiß sein.
 * &lbrack;Lokalisierung&rbrack; Die chinesische Sprache wird unter Linux möglicherweise standardmäßig angezeigt
 * &lbrack;Performance&rbrack; Es wurde ein Speicherproblem beim Entfernen einer Ebene aus einem Asset behoben.
@@ -879,14 +992,14 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;UI&rbrack; Fehlenden Abstand auf der Menüschaltfläche &quot;Version&quot; hinzufügen
 * &lbrack;UI&rbrack; Schaltfläche &quot;Abbrechen&quot; wird nicht richtig angezeigt
 * &lbrack;UI&rbrack; Deaktivieren der Schieberegleranimation für die 3D-Erfassung von Nachbearbeitungsparametern
-* &lbrack;UI&rbrack; Das Fenster Materialerstellungsvorlage wird nicht geschlossen, wenn Sie außerhalb des Fensters klicken.
+* &lbrack;UI&rbrack; Das Fenster &quot;Vorlage zur Material-Erstellung&quot; schließt sich nicht, wenn Sie auf einen Bereich außerhalb des Fensters klicken
 * &lbrack;UI&rbrack; Der Schnellzugriff auf den Filter schließt sich, wenn Sie außerhalb klicken
 
 **Bekannte Probleme:**
 
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ### 4.0.2 Bananen
 
@@ -900,8 +1013,8 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Skripterstellung&rbrack; Neue ExportController-Klasse zum Ausführen von Aktionen, wenn der Export abgeschlossen, fehlgeschlagen oder abgebrochen wird
 * &lbrack;Skripterstellung&rbrack; Übergabe-Argumente Python-Skripte, die mit —run-script ausgeführt werden
 * &lbrack;UI&rbrack; UI-Feedback beim Ziehen eines Elements über das Ebenenbedienfeld
-* &lbrack;Inhalt&rbrack; Farbtemperaturfilter arbeitet jetzt an Materialien
-* &lbrack;Inhalt&rbrack; &quot;Normal zu Height&quot;-Filter bieten eine neue Option zum Beibehalten der Unterteilung
+* &lbrack;Inhalt&rbrack; Farbtemperaturfilter funktioniert jetzt auf Materialien
+* &lbrack;Inhalt&rbrack; Filter &quot;Normal zu Height&quot; haben eine neue Option, um die Kachelung beizubehalten
 
 **Fest:**
 
@@ -924,7 +1037,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Anwendung&rbrack; Verhindern Sie Absturz beim Abbrechen des Meshs Berechnung nach der Verarbeitung während des Bakings
 * &lbrack;Anwendung&rbrack; Beim erneuten Öffnen des aktuellen Projekts werden die Änderungen nicht verworfen
 * &lbrack;Anwendung&rbrack; Generieren von Miniaturen für 3D-Objekte anhalten
-* &lbrack;2D Ansicht&rbrack; Absturz bei Verwendung des Pinselwerkzeugs
+* &lbrack;2D-Ansicht&rbrack; Absturz bei Verwendung des Pinselwerkzeugs
 * &lbrack;Inhalt&rbrack; Inhaltsbasierte Füllung - Berechnung bleibt möglicherweise hängen
 * &lbrack;Inhalt&rbrack; Der Atlas-Erstellungsfilter verkleinert den Deckkraftkanal
 * &lbrack;Export&rbrack; Korrektur der Exportwarteschlange für fehlgeschlagene Exporte
@@ -944,7 +1057,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ### 4.0.1 Bananen
 
@@ -964,7 +1077,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Die inhaltsbasierte Füllung kann hängen bleiben, wenn Sie die Ebenen unten anpassen
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ### 4.0.0 Bananen
 
@@ -976,20 +1089,20 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;3D-Erfassung&rbrack; Assistent für dedizierte 3D-Erfassungen
 * &lbrack;3D-Erfassung&rbrack; Importieren oder Generieren von Schwarz-Weiß-weiße Masken in Ihrem Dataset
 * &lbrack;3D-Erfassung&rbrack; Ausrichtungsergebnis - Alle übereinstimmenden Funktionen als Punktwolke anzeigen
-* &lbrack;3D-Erfassung&rbrack; Ausrichtungsergebnis - Kameras anzeigen und mit ihnen interagieren, die jedem ausgerichteten Foto zugeordnet sind
+* &lbrack;3D-Erfassung&rbrack; Ausrichtungsergebnis - Anzeigen und Interagieren mit Kameras, die mit jedem ausgerichteten Foto verknüpft sind
 * &lbrack;3D-Erfassung&rbrack; Definieren des Wiederaufbaubereichs mithilfe eines Begrenzungsrahmen-Widgets
-* &lbrack;3D-Erfassung&rbrack; Skalieren, Verschieben und Drehen auf allen Achsen des Begrenzungsrahmen-Widgets
-* &lbrack;3D-Erfassung&rbrack; Festlegen der Geometriepräzision für das rekonstruierte Gitter
-* &lbrack;3D-Erfassung&rbrack; Gitter und Strukturen mit einer neuen Version optimieren.
-* &lbrack;3D-Erfassung&rbrack; Jede der Versionen wird automatisch auf den Zielflächennummernsatz dezimiert.
-* &lbrack;3D-Erfassung&rbrack; Bei der Nachbearbeitung werden Texturen automatisch ausgepackt, neu projiziert und die Height- und AO-Informationen aus dem High-Poly-Gitter entfernt.
+* &lbrack;3D-Erfassung&rbrack; Auf allen Achsen des Begrenzungsrahmen-Widgets skalieren, Kamera bewogen und drehen
+* &lbrack;3D-Erfassung&rbrack; Festlegen der Geometriepräzision für den rekonstruierten Mesh
+* &lbrack;3D-Erfassung&rbrack; Optimieren Sie Ihren Mesh und Ihre Texturen, indem Sie eine neue Version erstellen
+* &lbrack;3D-Erfassung&rbrack; Jede der Flächen wird automatisch auf den Zielversionsnummernsatz dezimiert
+* &lbrack;3D-Erfassung&rbrack; Der Nachbearbeitungsschritt entpackt automatisch Texturen, projiziert sie erneut und Baking führe dann die normalen Height- und AO-Informationen vom hochgepolten Mesh bei.
 * &lbrack;3D-Erfassung&rbrack; Originalergebnis oder Originalversion zum Sampler-Projekt hinzufügen
-* &lbrack;3D-Erfassung&rbrack; Neue Mesh-Nachbearbeitungsebene zum automatischen Dezimieren, Ausgliedern, Neuprojektieren von Texturen und Backen von Details der zugrunde liegenden Mesh-Ebene
-* &lbrack;3D-Erfassung&rbrack; Neue Ebene &quot;Gittertransformation&quot; zum Skalieren, Drehen oder Verschieben der zugrunde liegenden Gitterebene
+* &lbrack;3D-Erfassung&rbrack; Neue Mesh-Nachbearbeitungsebene, um Texturen automatisch zu dezimieren, entpacken, erneut zu projizieren und Details der darunter liegenden Mesh-Ebene Baking führen
+* &lbrack;3D-Erfassung&rbrack; Neue Mesh-Transformieren-Ebene zum Skalieren, Drehen oder Kamera beweg der darunter liegenden Mesh-Ebene
 * &lbrack;Export&rbrack; Neues Exportfenster
 * &lbrack;Export&rbrack; Dedizierte Einstellungen und Benutzeroberfläche je nach Elementtyp (Material, Umgebungslicht, Mesh)
-* &lbrack;Export&rbrack; Exportieren Sie das Gitter als USD, USDA, USDZ, glTF, glb, obj, fbx, stl
-* &lbrack;Export&rbrack; Materialart beim Exportieren von Substance-Dateien definieren (SBSAR, SBS)
+* &lbrack;Export&rbrack; Exportieren Sie den Mesh als USD, USDA, USDZ, glTF, glb, obj, fbx, stl
+* &lbrack;Export&rbrack; Definieren des Materials beim Exportieren von Substance-Dateien (SBSAR, SBS)
 * &lbrack;UI&rbrack; Cache-Einstellungen auf eine neue Registerkarte im Popup &quot;Voreinstellungen&quot; verschieben
 * &lbrack;Anwendung&rbrack; 2D- und 3D-Viewport können jetzt vertikal skaliert, ausgetauscht und gestapelt werden.
 * &lbrack;Anwendung&rbrack; Neue Umgebungsvariable SAMPLER_RESOURCES_PATH zum Hinzufügen zusätzlicher Starter-Assets
@@ -1005,7 +1118,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Anwendung&rbrack; Dateidialoge können in einem Hintergrundfenster in macOS angezeigt werden
 * &lbrack;Anwendung&rbrack; Potenzieller Absturz beim Öffnen von 3.2-Projekten
 * &lbrack;Anwendung&rbrack; Beim Auswählen einer Datei wird das Dialogfeld &quot;Datei&quot; geschlossen, bevor Warnungen angezeigt werden.
-* &lbrack;Verfügbare Parameter&rbrack; Das Exportieren von parametrischen Umgebungslichtern funktioniert nicht
+* &lbrack;Freigelegte Parameter&rbrack; Das Exportieren von parametrischen Umgebungslichtern funktioniert nicht
 * &lbrack;Layers&rbrack; Der Link &quot;Zum Durchsuchen hier klicken&quot; im Ebenenstapel funktioniert nicht mehr
 * &lbrack;Layers&rbrack; Das Malen mehrerer Bilder innerhalb einer Ebene funktioniert manchmal nicht
 * &lbrack;Layers&rbrack; Wenn Sie ein Bild in den Ebeneneigenschaften festlegen, wird die Miniaturansicht der Bildauswahl nicht aktualisiert
@@ -1027,10 +1140,10 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 * &lbrack;3D-Erfassung&rbrack; Bei der Verwendung von Masken kann die Projektion der Textur unterbrochen werden.
 * &lbrack;3D-Erfassung&rbrack; Kleine Artefakte können auf dem Objekt erscheinen, wenn die Skalierung im transformieren Mesh zu klein ist
-* &lbrack;3D-Erfassung&rbrack; Das exportierte Gitter kann sehr klein sein. Skalierung des transformieren Meshs zurücksetzen und erneut exportieren
+* &lbrack;3D-Erfassung&rbrack; Der exportierte Mesh kann sehr klein sein. Skalierung des transformieren Meshs zurücksetzen und erneut exportieren
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ## Version 3
 
@@ -1056,11 +1169,11 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Export&rbrack; Der Parameter &quot;Normales Format&quot; wird in .sbs/.sbsar-Dateien nicht korrekt gelegt
 * &lbrack;Export&rbrack; SBS/SBSAR-Export eines Ebenenstapels, der auf eine .svg-Datei verweist, ist fehlgeschlagen
 * &lbrack;Export&rbrack; Transformieren Ebene wird nicht ordnungsgemäß exportiert/Enscape aktualisiert - Exportvorgabe überprüfen
-* &lbrack;Verfügbare Parameter&rbrack; Absturz beim Löschen einer Ebene, die einen freigelegte Parameter enthält
-* &lbrack;Verfügbare Parameter&rbrack; Das Aktualisieren einer veralteten Ebene im Ebenenstapel kann zu einer beschädigten Liste von freigelegten Parametern führen
-* &lbrack;Verfügbare Parameter&rbrack; Parameter, die nicht exportiert werden sollen, werden sowieso exportiert
-* &lbrack;Verfügbare Parameter&rbrack; Durch das Entfernen eines Angleichungsfilters beim Löschen einer Ebene werden seine Parameter nicht wieder aufgehoben
-* &lbrack;Verfügbare Parameter&rbrack; Textparameter beschädigen .sbs/.sbsar-Exporte
+* &lbrack;Freigelegte Parameter&rbrack; Absturz beim Löschen einer Ebene, die einen freigelegte Parameter enthält
+* &lbrack;Freigelegte Parameter&rbrack; Das Aktualisieren einer veralteten Ebene im Ebenenstapel kann zu einer beschädigten Liste von freigelegten Parametern führen
+* &lbrack;Freigelegte Parameter&rbrack; Parameter, die nicht exportiert werden sollen, werden sowieso exportiert
+* &lbrack;Freigelegte Parameter&rbrack; Durch das Entfernen eines Angleichungsfilters beim Löschen einer Ebene werden seine Parameter nicht wieder aufgehoben
+* &lbrack;Freigelegte Parameter&rbrack; Textparameter beschädigen .sbs/.sbsar-Exporte
 * &lbrack;Layers&rbrack; Absturz beim Ablegen eines Ebenenstapels in einem anderen Ebenenstapel
 * &lbrack;Layers&rbrack; Absturz beim Nichtladen eines Filters
 * &lbrack;Layers&rbrack; Das vorherige Bild kann beim Zurücksetzen des Bildfelds nicht neu geladen werden
@@ -1073,13 +1186,13 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Gelöschte Ebenen können weiterhin im Eigenschaftenfenster angezeigt werden
 * &lbrack;Layers&rbrack; Die Berechnung von Ebenen kann beim Wechseln zwischen Projektelementen blockiert werden
 * &lbrack;Projekt&rbrack; Manchmal kann Sampler ein Projekt nicht von der Festplatte öffnen
-* &lbrack;2D Ansicht&rbrack; Die 2D-Ansicht wird standardmäßig immer auf Material-Ausgabe zurückgesetzt.
+* &lbrack;2D-Ansicht&rbrack; Die 2D-Ansicht wird standardmäßig immer auf Material-Ausgabe zurückgesetzt.
 
 **Bekannte Probleme:**
 
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ### 3.4.0 Arancini
 
@@ -1087,15 +1200,15 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Hinzugefügt:**
 
-* &lbrack;Verfügbare Parameter&rbrack; Neue Bedienfeld „Veröffentlichte Parameter“
-* &lbrack;Verfügbare Parameter&rbrack; Neue Schaltfläche für Parameter, die über den Mauszeiger bewegt werden, um Parameter aus dem Bedienfeld &quot;Eigenschaften&quot; legen und freizugeben
-* &lbrack;Verfügbare Parameter&rbrack; Neues Kontextmenü mit der rechten Maustaste zu Parametern, die im Eigenschaftenbedienfeld gelegt und nicht verfügbar gemacht werden sollen
-* &lbrack;Verfügbare Parameter&rbrack; Verfügbare Parameter sind auf der Bedienfeld „Veröffentlichte Parameter“ aufgelistet.
-* &lbrack;Verfügbare Parameter&rbrack; Farbpunkte und Farbscheiben werden an mehreren Stellen hinzugefügt, um freigelegte Parameter leicht zu identifizieren
-* &lbrack;Verfügbare Parameter&rbrack; Parameterbeschriftungen können in der Bedienfeld „Veröffentlichte Parameter“ bearbeitet werden
-* &lbrack;Verfügbare Parameter&rbrack; Eine Warnung für nicht exportierbare Parameter anzeigen
-* &lbrack;Verfügbare Parameter&rbrack; Warnmeldung anzeigen, wenn eine Ebene mit gelegt Überblendungsparametern an eine Stelle verschoben wird, an der sie ausgeblendet werden
-* &lbrack;Verfügbare Parameter&rbrack; Freigelegte Parameter werden im SBS- und SBSAR-Format exportiert
+* &lbrack;Freigelegte Parameter&rbrack; Neue Bedienfeld „Veröffentlichte Parameter“
+* &lbrack;Freigelegte Parameter&rbrack; Neue Schaltfläche für Parameter, die über den Mauszeiger bewegt werden, um Parameter aus dem Bedienfeld &quot;Eigenschaften&quot; legen und freizugeben
+* &lbrack;Freigelegte Parameter&rbrack; Neues Kontextmenü mit der rechten Maustaste zu Parametern, die im Eigenschaftenbedienfeld gelegt und nicht verfügbar gemacht werden sollen
+* &lbrack;Freigelegte Parameter&rbrack; Freigelegte Parameter werden auf der Bedienfeld „Veröffentlichte Parameter“ aufgelistet
+* &lbrack;Freigelegte Parameter&rbrack; Farbpunkte und Farbscheiben werden an mehreren Stellen hinzugefügt, um freigelegte Parameter leicht zu identifizieren
+* &lbrack;Freigelegte Parameter&rbrack; Parameterbeschriftungen können in der Bedienfeld „Veröffentlichte Parameter“ bearbeitet werden
+* &lbrack;Freigelegte Parameter&rbrack; Eine Warnung für nicht exportierbare Parameter anzeigen
+* &lbrack;Freigelegte Parameter&rbrack; Warnmeldung anzeigen, wenn eine Ebene mit gelegt Überblendungsparametern an eine Stelle verschoben wird, an der sie ausgeblendet werden
+* &lbrack;Freigelegte Parameter&rbrack; Freigelegte Parameter werden im SBS- und SBSAR-Format exportiert
 * &lbrack;Metadaten&rbrack; Unterstützung benutzerdefinierter Metadatenvorlagen
 * &lbrack;Metadaten&rbrack; Neue Vorlage für physikalische CLO-Eigenschaften für Metadaten
 * &lbrack;Metadaten&rbrack; Hinzufügen von Symbolen beim Hovern, um benutzerdefinierte Metadaten hinzuzufügen/zu entfernen
@@ -1120,23 +1233,23 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Eigenschaften&rbrack; Neue Schaltfläche für Parameter, die den Mauszeiger zum Zurücksetzen des Parameterwerts bewegen
 * &lbrack;Eigenschaften&rbrack; Neues Kontextmenü für Parameter zum Zurücksetzen des Parameterwerts durch Rechtsklick
 * &lbrack;Inhalt&rbrack; &quot;Bild zu Material&quot; (KI-gestützt) funktioniert jetzt auf MacOS
-* &lbrack;Motor&rbrack; Substance-Engine auf Version 8.6.0 aktualisieren
+* &lbrack;Engine&rbrack; Substance Engine auf Version 8.6.0 aktualisieren
 
 **Fest:**
 
 * &lbrack;Anwendung&rbrack; Die Anwendung konnte beim Beenden einen Absturz feststellen, wenn eine Miniaturansichtserstellung ausgeführt wurde
-* &lbrack;Anwendung&rbrack; Die Anwendung stürzt möglicherweise ab, wenn &quot;Speichern unter&quot; beim Beenden verwendet wird
+* &lbrack;Anwendung&rbrack; Die Anwendung kann einen Absturz verursachen, wenn &quot;Speichern unter&quot; beim Beenden verwendet wird
 * &lbrack;Anwendung&rbrack; Anwendung hängt möglicherweise beim Herunterfahren von MacOS
 * &lbrack;Anwendung&rbrack; Beim Speichern mit geöffnetem Farbdialogfeld werden die Änderungen nicht gespeichert
 * &lbrack;Export&rbrack; Die Benennungskonvention für die Verwendung ist beim Exportieren nicht korrekt.
-* &lbrack;Layers&rbrack; Das Ablegen eines Materials über einem Filter kann abstürzen
-* &lbrack;Layers&rbrack; Beim Aktualisieren eines veralteten Ebenenstapels werden möglicherweise nicht zugehörige Ebenenstapel aktualisiert
+* &lbrack;Layers&rbrack; Das Ablegen eines Materials über einem Filter könnte einen Absturz verursachen
+* &lbrack;Layers&rbrack; Beim Aktualisieren eines veralteten Ebenenstapels können nicht zugehörige Ebenenstapel aktualisiert werden.
 * &lbrack;Metadaten&rbrack; Leere Felder werden exportiert
 * &lbrack;Metadaten&rbrack; Wenn es nur ein Metadatenelement gibt, können Sie auf der Benutzeroberfläche versuchen, es neu anzuordnen
-* &lbrack;Projekt&rbrack; Die Berechnung endet nie, nachdem ein Material dupliziert wurde
+* &lbrack;Projekt&rbrack; Die Berechnung endet nie nach dem Duplizieren eines Materials
 * &lbrack;Projekt&rbrack; Projektelement wird nach dem ersten Speichern des Projekts dupliziert
 * &lbrack;Projekt&rbrack; Unnötige Berechnungen beim Wechseln des Assets
-* &lbrack;Rendering&rbrack; Einige Ebenenstapel werden nach dem Löschen einer Ebene nicht richtig gerendert
+* &lbrack;Rendering&rbrack; Einige Ebenenstapel werden nach dem Löschen einer Ebene nicht ordnungsgemäß gerendert
 * &lbrack;Sicherheit&rbrack; Problembehebung CVE-2015-20107
 * &lbrack;UI&rbrack; 2D-Ausgaben können je nach Fenstergröße verschwommen sein
 * &lbrack;UI&rbrack; Die Elementvorschau kann oben geöffnet bleiben, wenn die Anwendung den Fokus verliert
@@ -1146,7 +1259,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ### 3.3.2 Zucchini
 
@@ -1154,17 +1267,17 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-* &lbrack;Anwendung&rbrack; Beheben eines potenziellen Absturzes beim Öffnen eines Projekts
+* &lbrack;Anwendung&rbrack; Potenziellen Absturz beim Öffnen eines Projekts beheben
 * &lbrack;Export&rbrack; Neustarten von Sampler unterbricht die Liste der importierten benutzerdefinierten Exportvorgaben
 * &lbrack;Interoperabilität&rbrack; Absturz beheben, wenn ein von Designer gesendetes Material gelöscht und dann von Designer erneut gesendet wird
-* &lbrack;Projekt&rbrack; Das letzte Material- oder Umgebungslicht kann nicht gelöscht werden, wenn es das letzte Asset im Projekt ist
-* &lbrack;Projekt&rbrack; Durch Rechtsklick auf eine Umgebungsbeleuchtung werden die Sternchen &quot;nicht gespeicherte Änderungen&quot; angezeigt.
+* &lbrack;Projekt&rbrack; Das letzte Material oder Umgebungslicht kann nicht gelöscht werden, wenn es das letzte Element im Projekt ist
+* &lbrack;Projekt&rbrack; Durch Rechtsklick auf ein Umgebungslicht wird das Sternchen &quot;Nicht gespeicherte Änderungen&quot; angezeigt.
 
 **Bekannte Probleme:**
 
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ### 3.3.1 Zucchini
 
@@ -1173,7 +1286,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Hinzugefügt:**
 
 * &lbrack;Anwendung&rbrack; Native Unterstützung für Apple silicon (M1)
-* &lbrack;UI&rbrack; Neue Taste &quot;C&quot; zum Wechseln zwischen Kanälen in der 2D-Ansicht
+* &lbrack;UI&rbrack; Neuer Tastaturbefehl, &quot;C&quot;-Taste, um Kanäle in der 2D-Ansicht zu durchlaufen
 * &lbrack;Extras&rbrack; Numerisches Feld zum Bearbeiten des Graustufenfarbwerts in der Pinselsymbolleiste
 
 **Fest:**
@@ -1182,8 +1295,8 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Performance&rbrack; Verbessern der Speicherauslastung
 * &lbrack;Physische Größe&rbrack; Informationen zur Physische Größe können fehlen, wenn die Funktion aktiviert wird
 * &lbrack;UI&rbrack; Das Scrollen mit der Maus funktioniert manchmal nicht wie erwartet, wenn Sie die Alt-Taste drücken
-* &lbrack;Anwendung&rbrack; Die Anwendung kann beim Öffnen eines gespeicherten Projekts abstürzen
-* &lbrack;Anwendung&rbrack; Absturz beim Ziehen und Ablegen mehrerer Bilder und bei Verwendung des Texturimports im Fenster &quot;Materialerstellungsvorlage&quot;
+* &lbrack;Anwendung&rbrack; Anwendung kann beim Öffnen eines gespeicherten Projekts einen Absturz verursachen
+* &lbrack;Anwendung&rbrack; Absturz beim Ziehen und Ablegen mehrerer Materialien und bei Verwendung des Bildimports im Fenster &quot;Bilderstellungsvorlage&quot; für Texturen
 * &lbrack;Anwendung&rbrack; Potenzieller Absturz beim Speichern eines Projekts, das einen benutzerdefinierten Filter enthält
 * &lbrack;Anwendung&rbrack; Manchmal geht der Status der Strg-Taste beim Wechseln der Anwendung verloren
 * &lbrack;Assets&rbrack; Absturz beim Umbenennen eines lokalen Ordners
@@ -1192,7 +1305,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ### 3.3.0 Zucchini
 
@@ -1203,30 +1316,30 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Inhalt&rbrack; Neuer Filter &quot;Inhaltsbasierte Füllung&quot; (Windows und Mac)
 * &lbrack;Inhalt&rbrack; Die inhaltsbasierte Füllung bearbeitet Bilder, PBR-Materialien und Umgebungslichter
 * &lbrack;Inhalt&rbrack; Hinzufügen des Parameters &quot;Kachelung beibehalten&quot; zu &quot;Bild zu Material&quot; (KI-gestützt)
-* &lbrack;Inhalt&rbrack; Der Filter &quot;Perspektivisches Transformieren&quot; kann ein Raster zwischen seinen vier Punkten anzeigen
+* &lbrack;Inhalt&rbrack; Der Filter &quot;Perspektive Transformieren&quot; kann einen Raster zwischen den vier Punkten anzeigen
 * &lbrack;Interoperabilität&rbrack; Materials an Adobe Substance 3D Stager senden
-* &lbrack;Extras&rbrack; Transformation beim Skalieren des Transformieren- oder Freistellungswerkzeugs durch Drücken der Strg-Taste zentrieren
+* &lbrack;Extras&rbrack; Transformation beim Skalieren mit dem Transformieren- oder Freistellungswerkzeug durch Drücken der Strg-Taste zentrieren
 * &lbrack;Extras&rbrack; Sperren des Verhältnisses zum Quadrat durch Drücken der Umschalttaste bei Größenänderung des Transformieren- oder Freistellungswerkzeugs
-* &lbrack;Extras&rbrack; Cursor für Kopierstempel bietet eine Vorschau dessen, was gestempelt wird
-* &lbrack;Extras&rbrack; Vorschau des Originalinhalts im Radiergummi, wenn Kopierstempel verwendet werden
-* &lbrack;Extras&rbrack; Strg+Klick erstellt einen neuen Stempel in der Kopierstempel-Ebene
+* &lbrack;Extras&rbrack; Klon-Stempel-Cursor bietet eine Vorschau dessen, was gestempelt wird
+* &lbrack;Extras&rbrack; Vorschau des Originalinhalts im Radiergummi-Cursor bei Verwendung des Klon-Stempels
+* &lbrack;Extras&rbrack; Strg+Klick erstellt einen neuen Klon in der Stempelebene
 * &lbrack;Extras&rbrack; Aufeinander folgende Kopierstempel sind jetzt auf einer Ebene gruppiert
 * &lbrack;Extras&rbrack; Pinsel-Symbolleiste - UI überarbeiten
 * &lbrack;Extras&rbrack; Die Position der Pinsel-Symbolleiste bleibt während einer Sitzung erhalten.
-* &lbrack;Extras&rbrack; Neue Optionen für die Pinselneigung nach Achse
-* &lbrack;Extras&rbrack; Überlagerung beim Malen über der 2D-Ansicht ausblenden/anzeigen
-* &lbrack;Extras&rbrack; Neuer Tastaturbefehl &quot;X&quot; zum Umschalten zwischen Pinsel und Radiergummi
-* &lbrack;Extras&rbrack; Neue Tastenkombination &quot;&lbrack;&quot; &quot;&rbrack;&quot; zum Ändern der Pinselgröße
-* &lbrack;Extras&rbrack; Neue Taste &quot;E&quot; zum Umschalten des Radiergummis
-* &lbrack;2D Ansicht&rbrack; Neuer Sphärische Projektion-Modus beim Erstellen der Umgebungsbeleuchtung
-* &lbrack;2D Ansicht&rbrack; Das Pinselwerkzeug wird vom sphärische Projektion-Modus unterstützt.
-* &lbrack;2D Ansicht&rbrack; Positionierungswerkzeug wird im sphärische Projektion-Modus unterstützt
-* &lbrack;2D Ansicht&rbrack; Das Rückgängigmachen/Wiederholen wird mit dem sphärische Projektion-Modus unterstützt.
-* &lbrack;2D Ansicht&rbrack; Legen Sie in Sphärische Projektion die Standardposition fest, sodass der Blick auf den Mittelpunkt der Umgebung gerichtet ist.
-* &lbrack;2D Ansicht&rbrack; Neue Belichtungssteuerung
+* &lbrack;Extras&rbrack; Neue Pinsel-Kachelung-Optionen nach Achse
+* &lbrack;Extras&rbrack; Überlagerung über der 2D-Ansicht beim Malen ausblenden/anzeigen
+* &lbrack;Extras&rbrack; Neuer Tastaturbefehl, X-Taste, zum Umschalten zwischen Pinsel und Radiergummi
+* &lbrack;Extras&rbrack; Neuer Tastaturbefehl, &quot;&lbrack;&quot; &quot;&rbrack;&quot; zum Ändern der Pinselgröße
+* &lbrack;Extras&rbrack; Neue Tastaturbefehl-Taste &quot;E&quot; zum Umschalten des Radiergummis
+* &lbrack;2D-Ansicht&rbrack; Neuer Sphärische Projektion-Modus beim Erstellen eines Umgebungslichts
+* &lbrack;2D-Ansicht&rbrack; Das Pinselwerkzeug wird vom sphärische Projektion-Modus unterstützt.
+* &lbrack;2D-Ansicht&rbrack; Positionierungswerkzeug wird im sphärische Projektion-Modus unterstützt
+* &lbrack;2D-Ansicht&rbrack; Das Rückgängigmachen/Wiederholen wird mit dem sphärische Projektion-Modus unterstützt.
+* &lbrack;2D-Ansicht&rbrack; Legen Sie in Sphärische Projektion die Standardposition fest, sodass der Blick auf den Mittelpunkt der Umgebung gerichtet ist.
+* &lbrack;2D-Ansicht&rbrack; Neue Belichtungssteuerung
 * &lbrack;UI&rbrack; Im Bedienfeld &quot;Eigenschaften&quot; zeigt die Bildkorrektur die Quelle des Inhalts an (Bild oder aus einer Ebene)
-* &lbrack;UI&rbrack; Verbesserte Ebenen-/Materialausgabe-Dropdown-Hintergrundebene
-* &lbrack;UI&rbrack; Neue Position der Auflösungsinformationen in der 2D-Ansicht
+* &lbrack;UI&rbrack; Verbesserte Ebenen-/Material-Ausgaben Dropdown-Hintergrund
+* &lbrack;UI&rbrack; Neue Position der Auflösungsinformationen in den 2D-Ansichten
 * &lbrack;UI&rbrack; Neue QuickInfo mit Tastaturbefehlen für die 3D-Ansichtsnavigation
 * &lbrack;UI&rbrack; Neue QuickInfo mit Pinselsteuerungen
 * &lbrack;UI&rbrack; Neue QuickInfo mit Tastaturbefehlen für Projektion-Navigationssteuerungen
@@ -1251,7 +1364,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 * &lbrack;Inhalt&rbrack; Das Shape-Licht-Widget funktioniert nicht im sphärische Projektion-Modus
-* &lbrack;Interoperabilität&rbrack; Für Material, dessen Versatz an Stager gesendet wurde, verlieren die Versatz-Steuerelemente
+* &lbrack;Interoperabilität&rbrack; Material mit Versatz, der an Stager gesendet wird, verliert die Versatz-Steuerelemente
 
 ### 3.2.1 Jakitori
 
@@ -1269,19 +1382,19 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-* &lbrack;2D Ansicht&rbrack; Die Schaltfläche &quot;Drehung um 90 Grad&quot; in den Werkzeugen &quot;Zuschneiden und transformieren&quot; funktioniert nicht wie erwartet
-* &lbrack;2D Ansicht&rbrack; Das Zuschneide-Widget fehlt manchmal
+* &lbrack;2D-Ansicht&rbrack; Die Schaltfläche &quot;Drehung um 90 Grad&quot; in den Werkzeugen &quot;Zuschneiden und Transformieren&quot; funktioniert nicht wie erwartet
+* &lbrack;2D-Ansicht&rbrack; Das Zuschneide-Widget fehlt manchmal
 * &lbrack;Anwendung&rbrack; Durch das Löschen eines Bildparameters wird die zugrunde liegende Ebene nicht erneut verbunden.
 * &lbrack;Anwendung&rbrack; Absturz beim Beenden nach dem Speichern eines Projekts
-* &lbrack;Anwendung&rbrack; Absturz beim Ziehen und Ablegen des aktuellen Materials in eine Sammlung des Bedienfelds &quot;Elemente&quot;
+* &lbrack;Anwendung&rbrack; Absturz beim Ziehen und Ablegen des aktuellen Materials in eine Auflistung des Bedienfelds &quot;Elemente&quot;
 * &lbrack;Anwendung&rbrack; Ziehen und Ablegen eines Elements im Viewport kann Absturz
 * &lbrack;Inhalt&rbrack; Die normale Füllmethode hat einen zufälligen Startpunkt.
 * &lbrack;Inhalt&rbrack; Schneefilter hat eine falsche Normalausgabe, abhängig von den Snow- und Schneeparameterwerten
-* &lbrack;Inhalt&rbrack; Parkettfilter: feste unerwartete Nähte
-* &lbrack;Inhalt&rbrack; Stickfilter: Gewinde in metallischer Karte entfernen
-* &lbrack;Inhalt&rbrack; Bodenfliesen-Filter: x- und y-Kachelanzahl korrigieren
-* &lbrack;Inhalt&rbrack; Ziegelwandfilter: Normal-Ausgang und Height auf 16 bit
-* &lbrack;Export&rbrack; Der Standarddateiname im Export-Popup ist nicht der aktuelle Materialname
+* &lbrack;Inhalt&rbrack; Parkettfilter: Behobene unerwartete Nähte
+* &lbrack;Inhalt&rbrack; Stickfilter: Entfernen von Threads in metallic Maps
+* &lbrack;Inhalt&rbrack; Basis-Kachelfilter: x- und y-Kachelanzahl korrigieren
+* &lbrack;Inhalt&rbrack; Ziegel-Wandfilter: Normal-Ausgang und Height auf 16 bit
+* &lbrack;Export&rbrack; Der Standarddateiname im Export-Popup ist nicht der Name des aktuellen Materials
 * &lbrack;Export&rbrack; Beim Exportieren mit physischem Verhältnis mit einer Exportvorgabe werden falsche Abmessungen angezeigt
 * &lbrack;Export&rbrack; Metallic fehlt in der CLO-Exportvorgabe
 * &lbrack;Export&rbrack; Beim Ersetzen einer benutzerdefinierten Exportvorgabe wird der Anzeigename nicht aktualisiert
@@ -1321,22 +1434,22 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Physische Größe&rbrack; Neue Option &quot;An Physische Größe anpassen&quot; auf der Ebene der Zoom-Dropdown-Liste
 * &lbrack;Physische Größe&rbrack; Physische Größe in der 2D-Ansicht anzeigen
 * &lbrack;Physische Größe&rbrack; Anzeigen der Physische Größe im 3D-Viewport
-* &lbrack;Physische Größe&rbrack; Im Dialogfeld &quot;Bildimport&quot; Tiefe der Physische Größe anzeigen, wenn eine importierte Height-Map vorhanden ist
+* &lbrack;Physische Größe&rbrack; Im Dialogfeld für den Bildimport Tiefe der Physische Größe anzeigen, wenn eine importierte Höhen-Map vorhanden ist
 * &lbrack;Physische Größe&rbrack; Physische Größe im Kontextmenü des Elements anzeigen
 * &lbrack;Physische Größe&rbrack; Legen Sie die Längeneinheit in den Voreinstellungen fest.
-* &lbrack;Physische Größe&rbrack; Exportieren von Texturen, die das physische Verhältnis berücksichtigen
+* &lbrack;Physische Größe&rbrack; Texturen zur Einhaltung des physikalischen Seitenverhältnisses exportieren
 * &lbrack;Metadaten&rbrack; Möglichkeit, einem von Benutzern erstellten Asset benutzerdefinierte Metadaten hinzuzufügen
 * &lbrack;Export&rbrack; Exportieren benutzerdefinierter Metadaten in .sbs(ar)-Dateien
 * &lbrack;Export&rbrack; Exportieren von Beschreibungen, Kategorien, Autoren und Tagmetadaten in .sbs(ar)-Dateien
 * &lbrack;Export&rbrack; Exportieren der Physische Größe in .sbs(ar)-Dateien
-* &lbrack;Export&rbrack; Komprimierungseinstellung für .sbsar-Dateien festlegen
+* &lbrack;Export&rbrack; Festlegen der Komprimierungseinstellung für .sbsar-Datei
 * &lbrack;Export&rbrack; Exportieren der Miniaturansicht des Elements in .sbs(ar)-Dateien
-* &lbrack;Export&rbrack; Festlegen des Diagrammtyps beim Exportieren einer .sbs(ar)-Datei
-* &lbrack;Anwendung&rbrack; Realtime Engine 2021 ist nicht mehr verfügbar
-* &lbrack;Anwendung&rbrack; &quot;Rückgängig/Wiederholen&quot; unterstützt jetzt Änderungen an den Teilungseinstellungen (U,V) und am Height-Skalierungsregler
+* &lbrack;Export&rbrack; Festlegen des Grafen beim Exportieren einer .sbs(ar)-Datei
+* &lbrack;Anwendung&rbrack; Echtzeit-Engine 2021 ist nicht mehr verfügbar
+* &lbrack;Anwendung&rbrack; &quot;Rückgängig/Wiederholen&quot; unterstützt jetzt Änderungen an den Reglern &quot;Kachelung&quot; (U,V) und &quot;Height skalieren&quot;
 * &lbrack;Rendering&rbrack; Generieren des Disk-Cache beim Speichern des erstellten Assets
 * &lbrack;Assets&rbrack; Mehrere Elementtypfilter im Bedienfeld &quot;Ressourcen&quot; durch Klicken bei gedrückter Strg-Taste aktivieren
-* &lbrack;UI&rbrack; Funktion zum Sperren der Kachelregler (U,V)
+* &lbrack;UI&rbrack; Funktion zum Sperren der Schieberegler für die Kachelung (U,V)
 * &lbrack;UI&rbrack; Kontextmenü mit &quot;Kopieren&quot;, &quot;Ausschneiden&quot;, &quot;Einfügen&quot;, &quot;Alle kopieren&quot; und &quot;Alle ausschneiden&quot; in Textfeldern hinzufügen
 * &lbrack;UI&rbrack; Längeneinheit (Meter, Zoll, Parsec, ...) Unterstützung für Beschriftungen und Textfelder
 * &lbrack;UI&rbrack; Der Benutzer kann die Dezimalpräzision festlegen, die zum Anzeigen von Zahlen verwendet wird.
@@ -1346,15 +1459,15 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Inhalt&rbrack; Neuer Kanalschalter-Filter
 * &lbrack;Inhalt&rbrack; Alle relevanten Filter kennen jetzt die Physische Größe
 * &lbrack;Inhalt&rbrack; Neue Icons für Wood Finish
-* &lbrack;Inhalt&rbrack; Alle Filter sind jetzt mit Adobe Standard Materials (ASM) Kanälen kompatibel.
+* &lbrack;Inhalt&rbrack; Alle Filter sind jetzt mit Adobe Standard Materialien (ASM)-Kanälen kompatibel.
 * &lbrack;Inhalt&rbrack; Filter können jetzt eine &quot;Umgebungs&quot;-Variation haben
 
 **Fest:**
 
-* &lbrack;2D Ansicht&rbrack; Kanal bleibt in der Liste, wenn er entfernt wird
-* &lbrack;Anwendung&rbrack; Ein aus dem Dateiexplorer des Betriebssystems geladenes Asset kann nicht dupliziert werden.
-* &lbrack;Anwendung&rbrack; Absturz beim Beenden
-* &lbrack;Anwendung&rbrack; Absturz manchmal beim Klicken auf &quot;Starter-Elemente&quot; im Bedienfeld &quot;Elemente&quot;
+* &lbrack;2D-Ansicht&rbrack; Kanal bleibt in der Liste, wenn er entfernt wird
+* &lbrack;Anwendung&rbrack; Ein aus dem Dateiordner des Betriebssystems geladenes Asset kann nicht dupliziert werden. Explorer:
+* &lbrack;Anwendung&rbrack; Absturz beim Ausstieg
+* &lbrack;Anwendung&rbrack; Absturz kann beim Klicken auf &quot;Starter-Elemente&quot; im Bedienfeld &quot;Elemente&quot; auftreten.
 * &lbrack;Anwendung&rbrack; Absturz beim Löschen eines Materials
 * &lbrack;Anwendung&rbrack; Die Umgebungsvariable &quot;SUBSTANCE_DISABLE_SPECIFIC_FEATURES&quot; ist noch aktiv, wenn sie auf &quot;0&quot; oder &quot;&quot; gesetzt ist.
 * &lbrack;Anwendung&rbrack; Einfrieren beim Speichern eines Projekts mit mehreren Materialien
@@ -1364,12 +1477,12 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Bilder können nicht importiert werden, wenn das Ebenenfenster geschlossen oder nicht sichtbar ist
 * &lbrack;Layers&rbrack; Wenn Sie die Sprache ändern, wird das aktuelle Asset neu berechnet.
 * &lbrack;Layers&rbrack; Wenn Sie die Verwendung eines importierten Bildes ändern, wird nicht aktualisiert, welche Filtervariante verwendet werden soll
-* &lbrack;Layers&rbrack; &quot;Bild zu Material&quot; (AI) wird manchmal nicht berechnet, wenn Ebenen darunter angepasst werden
+* &lbrack;Layers&rbrack; &quot;Bild zu Material&quot; (AI) wird manchmal nicht berechnet, wenn die darunter liegenden Ebenen angepasst werden
 * &lbrack;Layers&rbrack; &quot;Bild zu Material&quot; (AI) wird manchmal neu berechnet, wenn es nicht benötigt wird
 * &lbrack;Layers&rbrack; Wenn ein benutzerdefinierter Filter auf der Festplatte aktualisiert wird, wird kein Update vorgeschlagen.
 * &lbrack;Layers&rbrack; Der normale Kanal hat manchmal das falsche Pixelformat
 * &lbrack;Layers&rbrack; Einige Ebenen werden immer noch berechnet, auch wenn sie nicht sichtbar sind
-* &lbrack;Layers&rbrack; Beim Umschalten der Ebenensichtbarkeit können die Werkzeuge der 2D-Ansicht beschädigt werden
+* &lbrack;Layers&rbrack; Beim Umschalten der Ebenensichtbarkeit können die 2D-Ansicht-Werkzeuge beschädigt werden
 * &lbrack;Layers&rbrack; Die Benutzeroberfläche friert ein, wenn Bild zu Material (AI) verwendet wird
 * &lbrack;Layers&rbrack; Wenn Sie die Sichtbarkeit der Transformieren Filterebene umschalten, wird das 2D-Ansicht-Werkzeug beschädigt und es kann zu einem Absturz kommen.
 * &lbrack;Layers&rbrack; Zu viele Neuberechnungen beim Entfernen einer Ebene aus dem Ebenenstapel
@@ -1403,15 +1516,15 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Fest:**
 
 * &lbrack;Interoperabilität&rbrack; Das Öffnen von .sbsar-Datei mit Substance 3D Sampler von Bridge kann unter Windows fehlschlagen
-* &lbrack;Layers&rbrack; Das Verschieben der einzigen Ebene unter sich führt zum Absturz
+* &lbrack;Layers&rbrack; Das Verschieben der einzigen Ebene unter sich selbst führt zu Abstürzen
 * &lbrack;UI&rbrack; Schaltfläche &quot;Kanaleinstellungen&quot; verschwindet beim Ändern der Sprache
-* &lbrack;UI&rbrack; Der Materialname im Eigenschaftenfenster verschwindet nach dem Speichern des Projekts
-* &lbrack;Assets&rbrack; Das Klicken auf &quot;Alle Bibliotheken&quot; kann zu einem Absturz führen
+* &lbrack;UI&rbrack; Der Name des Materials im Eigenschaftenfenster verschwindet nach dem Speichern des Projekts
+* &lbrack;Assets&rbrack; Wenn Sie auf &quot;Alle Bibliotheken&quot; klicken, wird ein Absturz angezeigt.
 
 **Bekannte Probleme:**
 
-* &lbrack;Realtime Engine 2021&rbrack; Starke Berechnungen können die Anwendung abstürzen lassen
-* &lbrack;Realtime Engine 2021&rbrack; Realtime Engine 2021 stürzt auf einem Windows-Computer ab, auf dem sowohl AMD-CPU als auch Nvidia-GPU installiert sind.
+* &lbrack;Realtime Engine 2021&rbrack; Starke Berechnung kann Absturz in der Anwendung verursachen
+* &lbrack;Realtime Engine 2021&rbrack; Realtime Engine 2021 wird auf einem Windows-Computer mit sowohl AMD-CPU als auch Nvidia-GPU Absturz
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 
 ### 3.1.1 Xocoatl
@@ -1428,12 +1541,12 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Assets&rbrack; Bilder vom Bedienfeld &quot;Elemente&quot; in das Bedienfeld &quot;Eigenschaften&quot; ziehen
 * &lbrack;Projekt&rbrack; Elementnamen werden bereinigt, um bestimmte Zeichen zu vermeiden
 * &lbrack;Branding&rbrack; Dateisymbol für SBSAR-Dateien aktualisieren
-* &lbrack;Motor&rbrack; Substance Engine 8.3.0 aktualisieren
+* &lbrack;Engine&rbrack; Substance Engine 8.3.0 aktualisieren
 
 **Fest:**
 
 * &lbrack;Inhalt&rbrack; Freistellen - Beibehalten des Verhältnisses beim Freistellen nicht quadratischer Bilder
-* &lbrack;Inhalt&rbrack; Transformieren : Die horizontale Transformation wird bei Verwendung des Widgets nicht invertiert
+* &lbrack;Inhalt&rbrack; Transformieren: Die horizontale Transformation wird bei Verwendung des Widgets nicht umgekehrt
 * &lbrack;Inhalt&rbrack; Kies - benutzerdefinierte Maskenmalerei auf allen Kanälen beheben
 * &lbrack;Inhalt&rbrack; Basis-Kacheln - Beheben von Problemen mit der Kachelung und Wiederholung von Mustern
 * &lbrack;Assets&rbrack; Option &quot;Adobe Bridge grau hinterlegen&quot;, wenn diese nicht installiert ist
@@ -1444,8 +1557,8 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Bekannte Probleme:**
 
-* &lbrack;Realtime Engine 2021&rbrack; Starke Berechnungen können die Anwendung abstürzen lassen
-* &lbrack;Realtime Engine 2021&rbrack; Realtime Engine 2021 stürzt auf einem Windows-Computer ab, auf dem sowohl AMD-CPU als auch Nvidia-GPU installiert sind.
+* &lbrack;Realtime Engine 2021&rbrack; Starke Berechnung kann Absturz in der Anwendung verursachen
+* &lbrack;Realtime Engine 2021&rbrack; Realtime Engine 2021 wird auf einem Windows-Computer mit sowohl AMD-CPU als auch Nvidia-GPU Absturz
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 
 ### 3.1.0 Xocoatl
@@ -1499,7 +1612,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Absturz beim Rückgängigmachen/Wiederholen
 * &lbrack;Layers&rbrack; Absturz beim Hinzufügen eines Basismaterials
 * &lbrack;Layers&rbrack; Absturz bei Verwendung eines ungültigen Bildes als Umgebungslicht
-* &lbrack;Layers&rbrack; Doppelten Import beheben, wenn ein Filter mit mehreren Graphen eingefügt wird
+* &lbrack;Layers&rbrack; Duplikat-Import beim Einfügen eines Filters mit mehreren Grafen beheben
 * &lbrack;Layers&rbrack; Das Neuanordnen von Ebenen funktioniert nicht immer
 * &lbrack;Projekt&rbrack; Absturz beim Laden einer unvollständigen Projektdatei
 * &lbrack;Projekt&rbrack; Absturz beim Öffnen eines beschädigten Projekts
@@ -1514,8 +1627,8 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Bekannte Probleme:**
 
-* &lbrack;Realtime Engine 2021&rbrack; Starke Berechnungen können die Anwendung abstürzen lassen
-* &lbrack;Realtime Engine 2021&rbrack; Realtime Engine 2021 stürzt auf einem Windows-Computer ab, auf dem sowohl AMD-CPU als auch Nvidia-GPU installiert sind.
+* &lbrack;Realtime Engine 2021&rbrack; Starke Berechnung kann Absturz in der Anwendung verursachen
+* &lbrack;Realtime Engine 2021&rbrack; Realtime Engine 2021 wird auf einem Windows-Computer mit sowohl AMD-CPU als auch Nvidia-GPU Absturz
 * &Klammer;Farbwähler&Klammer; Das Auswählen einer Farbe auf einem zweiten Monitor mit einer anderen Auflösung funktioniert möglicherweise nicht
 
 ### 3.0.1 Waffel
@@ -1528,29 +1641,29 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &Klammer;Pinsel&Klammer; Durch Drücken der Umschalttaste im Pinselwerkzeug werden gerade Linien gezeichnet
 * &Klammer;Pinsel&Klammer; Zeilenvorschau anzeigen, wenn Sie die Umschalttaste im Pinselwerkzeug gedrückt halten
 * &Klammer;Pinsel&Klammer; Pinsel-Werkzeug unterstützt jetzt Rückgängig und Wiederholen
-* &lbrack;2D Ansicht&rbrack; Beim Malen wird die Standardfarbe für die Bildeingabe verwendet
+* &lbrack;2D-Ansicht&rbrack; Beim Malen wird die Standardfarbe für die Bildeingabe verwendet
 * &lbrack;Layers&rbrack; Lesen des Substance-Eingabestandardwerts in SBSAR-Dateien
 * &lbrack;Rendering&rbrack; Height mit normalen Elementen kombinieren
 * &lbrack;Rendering&rbrack; Unterstützung für Volumenstreuung (nicht verfügbar in MacOS)
-* &lbrack;Assets&rbrack; SBSAR-Diagrammtyp zum Bestimmen des Elementtyps verwenden
+* &lbrack;Assets&rbrack; SBSAR-Graf zum Bestimmen des Elementtyps verwenden
 * &lbrack;Assets&rbrack; Bessere Leistung für die Suche und die Auffindbarkeit von Elementen im Bedienfeld &quot;Elemente&quot;
 * &lbrack;Assets&rbrack; Im Bedienfeld &quot;Elemente&quot; wurde der Eintrag &quot;Alle Bibliotheken&quot; hinzugefügt, in dem alle Elemente aus allen Ihren Bibliotheken angezeigt werden.
 * &lbrack;Assets&rbrack; Der Benutzer kann jetzt Elemente nach Kategorie oder Typ gruppieren.
-* &lbrack;Import&rbrack; Texturen in Anisotropie, Coat, Glanz und Specular edge color beim Import automatisch erkennen
+* &lbrack;Import&rbrack; Anisotropie-, Fell-, Glanz- und Specular edge color-Texturen beim Import automatisch erkennen
 * &lbrack;UI&rbrack; Titel des verbundenen Bedienfelds durch ein Symbol ersetzen
 * &lbrack;UI&rbrack; Textfeldstil aktualisieren
 * &lbrack;UI&rbrack; Neuer Beschreibungstext im Fenster &quot;Umgebungslicht-Vorlagen erstellen&quot;
 * &lbrack;Anwendung&rbrack; Elemente mit der aktuellen Auflösung exportieren, wenn sie an eine externe Anwendung gesendet werden
-* &lbrack;Anwendung&rbrack; Die Materialstandardauflösung ist jetzt 2048\*2048 (1024\*1024 unter macOS).
+* &lbrack;Anwendung&rbrack; Die Standardauflösung für Material ist jetzt 2048\*2048 (1024\*1024 unter macOS)
 * &lbrack;Inhalt&rbrack; Neue Basen im Filter &quot;Musterelemente&quot;
 * &lbrack;Inhalt&rbrack; Neuer Dual-Farbmodus im Farbaustauschfilter
 
 **Fest:**
 
-* &lbrack;2D Ansicht&rbrack; Der erste Strich im Pinselwerkzeug ist manchmal beschädigt
-* &lbrack;2D Ansicht&rbrack; Kostenlose Ressourcen, wenn das Pinselwerkzeug nicht sichtbar ist
-* &lbrack;2D Ansicht&rbrack; Verwenden des Cursors zur Größenänderung rechts im Transformieren-Widget
-* &lbrack;2D Ansicht&rbrack; Widgets werden nicht angezeigt, wenn der Benutzer zuvor in der 2D-Ansicht geschwenkt hat
+* &lbrack;2D-Ansicht&rbrack; Der erste Strich im Pinselwerkzeug ist manchmal beschädigt
+* &lbrack;2D-Ansicht&rbrack; Kostenlose Ressourcen, wenn das Pinselwerkzeug nicht sichtbar ist
+* &lbrack;2D-Ansicht&rbrack; Größenänderungscursor nach rechts im transformieren-Widget verwenden
+* &lbrack;2D-Ansicht&rbrack; Widgets werden nicht angezeigt, wenn der Anwender die 2D-Ansicht bereits
 * &lbrack;Anwendung&rbrack; Absturz beim Öffnen eines Projekts mit beschädigtem Arbeitsablauf
 * &lbrack;Anwendung&rbrack; Beheben des Herunterfahrens der Anwendung, um eine Überflutung des Protokolls mit nutzlosen Fehlern zu verhindern
 * &lbrack;Anwendung&rbrack; Auf einigen Betriebssystemen funktionieren die Tastaturbefehle zum Wiederherstellen, Löschen und Speichern nicht
@@ -1558,18 +1671,18 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Export&rbrack; Die exportierten Bilder der Emissionsfarbe haben einen falschen Namen
 * &lbrack;Export&rbrack; Umgebung ist 8 Bit, wenn SBSAR-Export verwendet wird
 * &lbrack;Export&rbrack; Entfernen zusätzlicher Leerzeichen in exportierten Bilddateinamen
-* &lbrack;Export&rbrack; Das Ersetzen oder Löschen einer benutzerdefinierten Exportvorgabe stürzt ab
-* &lbrack;Layers&rbrack; Absturz bei nicht übereinstimmender Eingangsanzahl vermeiden
+* &lbrack;Export&rbrack; Ersetzen oder Löschen von Abstürzen für benutzerdefinierte Exportvorgaben
+* &lbrack;Layers&rbrack; Vermeiden Sie Absturz, wenn die Eingabeanzahl nicht übereinstimmt
 * &lbrack;Layers&rbrack; Absturz beim Einfügen einer Basismaterial-Ebene
 * &lbrack;Layers&rbrack; Die Anzahl der Filtereingaben ist auf den Standardwert begrenzt
-* &lbrack;Layers&rbrack; Durch &quot;Wiederholen&quot; wird die Füllmethode fälschlicherweise in &quot;Height-Überblendung&quot; geändert
+* &lbrack;Layers&rbrack; Durch &quot;Wiederholen&quot; wird die Überblendung fälschlicherweise in eine Height-Überblendung geändert.
 * &lbrack;Layers&rbrack; Ablagebereich über Eingabekopfzeilen entfernen
 * &lbrack;Layers&rbrack; Ebenen werden an der falschen Stelle um die Kopfzeilen eingefügt.
 * &lbrack;Layers&rbrack; Schaltfläche &quot;Alle Einstellungen zurücksetzen&quot; setzt die Werte der Dropdown-Widgets nicht zurück
 * &lbrack;Layers&rbrack; Durch Rückgängigmachen/Wiederholen beim Ändern eines Bildes auf der Bildimportebene wird das Projekt als geändert markiert und somit gespeichert
 * &lbrack;Layers&rbrack; Verwenden von Mischebenen kann gestoppt werden
 * &lbrack;Projekt&rbrack; Absturz beim Laden eines älteren Projekts mit fehlenden Abhängigkeitsordnern
-* &lbrack;Projekt&rbrack; Absturz bei Verwendung von Rückgängig/Wiederholen nach dem Speichern
+* &lbrack;Projekt&rbrack; Absturz bei Rückgängigmachen/Wiederholen nach dem Speichern
 * &lbrack;Projekt&rbrack; Beim Öffnen einer Sbsar-Datei, die ein Umgebungslicht enthält, wird ein Material-Element erstellt
 * &lbrack;Projekt&rbrack; Das Umbenennen eines Materials kann eine Miniaturgenerierung auslösen
 * &lbrack;Projekt&rbrack; Durch Speichern nach dem Umbenennen eines Materials wird das Projekt als nicht geändert markiert
@@ -1595,12 +1708,12 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Inhalt&rbrack; Kachelung-Filter verarbeitet den ambient occlusion-Kanal nicht
 * &lbrack;Inhalt&rbrack; Steppstich Problem mit der Kante Montage Naht Auswahl und Diamantmuster
 * &lbrack;Inhalt&rbrack; Relief-Filter funktioniert in 256 px x 256 px
-* &lbrack;Inhalt&rbrack; Problem mit Unterkacheln bei Bodenfliesen beheben, wenn der Versatz größer als 0 ist
+* &lbrack;Inhalt&rbrack; Beheben Sie ein Problem mit der Kachelung der Basis-Kacheln, wenn der Versatz größer als 0 ist
 
 **Bekannte Probleme:**
 
 * &lbrack;Realtime Engine 2021&rbrack; Starke Berechnung, Absturz der Anwendung
-* &lbrack;Realtime Engine 2021&rbrack; Realtime Engine 2021 stürzt auf einem Windows-Computer mit AMD-CPU und Nvidia-GPU ab
+* &lbrack;Realtime Engine 2021&rbrack; Realtime Engine 2021 wird auf Windows-Computern mit AMD-CPU und Nvidia-GPU Absturz
 
 ### 3.0.0 Waffel
 
@@ -1618,14 +1731,14 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;UI&rbrack; Abdocken von Bedienfeldern, um ein separates Fenster auf demselben oder einem anderen Bildschirm zu erstellen
 * &lbrack;UI&rbrack; Geschlossene Bedienfelder, die beim Klicken auf ihre Symbole eingeblendet werden
 * &lbrack;UI&rbrack; Die linke und rechte Leiste durch Verschieben der Bedienfeldsymbole neu anordnen
-* &lbrack;UI&rbrack; Neue Symbolleiste für den direkten Zugriff auf bestimmte Filter (Zuschneiden, Transformieren, Perspektivisches Transformieren, Kopierstempel)
+* &lbrack;UI&rbrack; Neue Werkzeugleiste für den direkten Zugriff auf bestimmte Filter (Zuschneiden, Transformieren, Perspektive Transformieren, Klon)
 * &lbrack;UI&rbrack; Neue Schaltfläche &quot;Inhalt abrufen&quot; in der linken Leiste
 * &lbrack;UI&rbrack; Importieren Sie Dateien direkt in Ihre Assets mit der Schaltfläche &quot;Inhalt abrufen&quot;
 * &lbrack;UI&rbrack; Importiere Dateien über die Schaltfläche &quot;Inhalt abrufen&quot; direkt in deine Ebenen
 * &lbrack;UI&rbrack; Direkter Zugriff auf die Adobe Substance 3D Assets-Website über die Schaltfläche &quot;Inhalt abrufen&quot;
 * &lbrack;UI&rbrack; Das Auflösungs-Widget ist jetzt direkt im Viewport verfügbar
 * &lbrack;UI&rbrack; Alle UI-Elemente werden jetzt dynamisch geladen
-* &lbrack;UI&rbrack; Tastaturbefehl - Verwenden Sie &quot;2&quot;, um die Sichtbarkeit der 2D-Ansicht zu ändern.
+* &lbrack;UI&rbrack; Tastaturbefehl: Verwenden Sie &quot;2&quot;, um die Sichtbarkeit der 2D-Ansicht zu wechseln.
 * &lbrack;UI&rbrack; Tastaturbefehl: Verwenden Sie &quot;3&quot;, um die Sichtbarkeit der 3D-Ansicht zu ändern.
 * &lbrack;Begrüßungsbildschirm&rbrack; Projekt mit der Schaltfläche &quot;Neu&quot; per Mausklick erstellen
 * &lbrack;Begrüßungsbildschirm&rbrack; Neues Bildmaterial-Banner
@@ -1651,11 +1764,11 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Umgebungslicht&rbrack; Umgebungslicht in Substance 3D Sampler erstellen
 * &lbrack;Umgebungslicht&rbrack; Beim Erstellen eines Umgebungslichts wird durch Ziehen und Ablegen von Bildern das Vorlagenfenster zum Erstellen von Umgebungslichtern angezeigt
 * &lbrack;Umgebungslicht&rbrack; Wählen Sie in der Bilderstellungsvorlage Umgebungsimport aus, um das Umgebungslicht der Umgebung in der 3D-Ansicht zuzuweisen.
-* &lbrack;Umgebungslicht&rbrack; Wählen Sie in der Vorlage zur Erstellung von Umgebungslicht die Option HDR-Zusammenfügung aus, um ein Umgebungslicht aus mehreren 360-Grad-Bildern mit unterschiedlicher Belichtung zu erstellen
-* &lbrack;Umgebungslicht&rbrack; Wählen Sie in der Vorlage für die Umgebungsbeleuchtung die Option &quot;Als Bitmap verwenden&quot; aus, um Ihre Bilder vor dem Erstellen einer Umgebungsbeleuchtung zu bearbeiten.
+* &lbrack;Umgebungslicht&rbrack; Wählen Sie in der Bilderstellungsvorlage HDR. zusammenfügen aus, um ein Umgebungslicht aus mehreren 360-Grad-Umgebungslichtern mit unterschiedlicher Belichtung zu erstellen.
+* &lbrack;Umgebungslicht&rbrack; Wählen Sie in der Bilderstellungsvorlage &quot;Als Bitmap verwenden&quot; aus, um Ihre Umgebungslichter vor dem Erstellen eines Umgebungslichts zu bearbeiten.
 * &lbrack;Umgebungslicht&rbrack; Weisen Sie die Umgebungsnutzung in der Bildimportebene zu, um das Bild direkt der Umgebung in der 3D-Ansicht zuzuweisen.
 * &lbrack;Umgebungslicht&rbrack; In der 2D-Ansicht für den Umgebungskanal gibt es eine automatische Farbkorrektur, damit das Rendering genauso wie in der 3D-Ansicht angezeigt wird
-* &lbrack;Umgebungslicht&rbrack; Neuer dedizierter Content für die Erstellung von Umgebungslicht
+* &lbrack;Umgebungslicht&rbrack; Neue, eigens für die Erstellung von Umgebungslichts vorgesehene Inhalte
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Die Ressourcen- und Filterfelder werden in einem neuen Bedienfeld &quot;Elemente&quot; zusammengeführt
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Das Bedienfeld &quot;Elemente&quot; unterstützt jetzt die folgenden Elementtypen: Materialien, Filter und Bilder
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Auf alle Starter-Assets kann im Abschnitt Starter-Assets zugegriffen werden.
@@ -1667,7 +1780,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Die Suche erfolgt im aktuellen Ordner und seinen Unterordnern.
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Mit Breadcrumbs zwischen Ordnern und Unterordnern navigieren
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Aktuellen Ordner nach Material, Filter oder Bild filtern
-* &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Kombiniere mehrere Filter, um nur Materialien und Bilder zu erhalten.
+* &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Mehrere Filter kombinieren, um nur Materialien und Bilder zu erhalten
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Ändern der Anzeige durch Umschalten zwischen einem Raster oder einer Liste
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Filter werden durch ihr Symbol dargestellt
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Bilder werden in der Vorschau angezeigt
@@ -1722,13 +1835,13 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Inhalt&rbrack; Filter &quot;Neue Fenster&quot;
 * &lbrack;Inhalt&rbrack; Neuer Verwisch-Filter
 * &lbrack;Inhalt&rbrack; Neuer Webfilter
-* &lbrack;Inhalt&rbrack; Neuer Verkrümmungstransformationsfilter
+* &lbrack;Inhalt&rbrack; Neuer Filter &quot;transformieren Verkrümmung&quot;
 * &lbrack;Inhalt&rbrack; Neuer AO-Filter-Height
 * &lbrack;Inhalt&rbrack; Neuer Filter &quot;Height zu Normal&quot;
-* &lbrack;Inhalt&rbrack; Farbersetzung - Ersetzen in neuen unterstützten Kanälen (Glanz, Beschichtung, Anisotropie,...)
+* &lbrack;Inhalt&rbrack; Farbersetzung - Ersetzen in neuen unterstützten Kanälen (Glanz, Beschichtung, Anisotropie, ...)
 * &lbrack;Inhalt&rbrack; Farbvariation - Manueller Modus, um genau die Farben auszuwählen, die geändert werden sollen
 * &lbrack;Inhalt&rbrack; Kachelung - Option zur Visualisierung der Nähte schneiden
-* &lbrack;Inhalt&rbrack; Kachelung - Option, um die Nähte für eine perfekte Kachelung schneiden
+* &lbrack;Inhalt&rbrack; Kachelung - Option zum Malen der Nähte für eine perfekte Kachelung
 * &lbrack;Inhalt&rbrack; Übereinstimmung - Option zum Hinzufügen eines Materials, um seine Farbe und seine Rauheit abzugleichen
 * &lbrack;Inhalt&rbrack; Anpassen - funktioniert jetzt für Bilder, die der Farbe eines anderen Bildes entsprechen
 * &lbrack;Inhalt&rbrack; Umgebungslicht - Neuer Farbtemperaturfilter
@@ -1739,15 +1852,15 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Inhalt&rbrack; Umgebungslicht - Neue Lichtfilter (Kugel, Linie, Form, Ebene)
 * &lbrack;Inhalt&rbrack; Umgebungslicht - Neuer Panorama-Ausbesserungsfilter
 * &lbrack;Inhalt&rbrack; Umgebungslicht - Neuer Filter &quot;Horizont begradigen&quot;
-* &lbrack;Inhalt&rbrack; Umgebungslicht - Neuer HDR-Mergefilter
+* &lbrack;Inhalt&rbrack; Umgebungslicht - Neuer HDR. Mergefilter
 
 **Bekannte Probleme:**
 
 * &lbrack;Realtime Engine 2021&rbrack; Ändern des Layouts, Absturz der Anwendung
 * &lbrack;Realtime Engine 2021&rbrack; Starke Berechnung, Absturz der Anwendung
 * &blbrack;Panels&blbrack; MacOS - Nicht angedockte Bedienfelder befinden sich vor allen Anwendungen
-* &lbrack;Widgets&rbrack; Die Widgets &quot;Transformieren&quot; und &quot;Positionen&quot; können verschwinden. Blende die Ebenen ein- und aus, um sie sichtbar zu machen.
-* &lbrack;Export&rbrack; SBSAR-Export einer Umgebungsbeleuchtung verliert die 32-Bittiefen-Genauigkeit
+* &lbrack;Widgets&rbrack; Transformieren- und Positions-Widgets können verschwinden. Blende die Ebenen ein- und aus, um sie sichtbar zu machen.
+* &lbrack;Export&rbrack; SBSAR-Export eines Umgebungslichts verliert die 32-Bittiefen-Genauigkeit
 * &blbrack;Bedienfeld &quot;Elemente&quot;&blbrack; Elemente können beim Öffnen eines Ordners hervorgehoben werden.
 * &blbrack;Eigenschaftenbedienfeld&rbrack; Durch das Zurücksetzen der Parameter wird die Benutzeroberfläche des Kombinationsfelds nicht zurückgesetzt
 * &lbrack;Lokalisierung&rbrack; Das Ändern der Sprache wirkt sich nicht auf das Projektfenster aus, bis es neu erstellt wurde
@@ -1764,14 +1877,14 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-* &lbrack;Layers&rbrack; Beim Verändern eines Materials im Stickfilter geht das Stickbild verloren
+* &lbrack;Layers&rbrack; Wenn Sie ein Material im Stickfilter anpassen, verliert das Stickbild
 
 **Bekannte Probleme:**
 
 * Die Umwandlung von Bildern in Materialien (KI-gestützt) mit hoher Auflösung kann sehr langsam erfolgen
 * Inhaltsbasierte Füllfilter sind bei hoher Auflösung langsam
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
-* Doppelte Speicherung des gleichen Materialschichtstapels nicht möglich
+* Doppelte Speicherung eines Material-Ebenenstapels ist nicht möglich.
 
 ### 2.3.1 (2020.3.1) Vermicelli
 
@@ -1779,12 +1892,12 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Hinzugefügt:**
 
-* &lbrack;Motor&rbrack; Substance Engine-Update
+* &lbrack;Engine&rbrack; Substance Engine-Update
 * &lbrack;Anwendung&rbrack; Umgebungsvariable zum Deaktivieren bestimmter Funktionen
 * &lbrack;Inhalt&rbrack; Farbe ersetzen - Neue erweiterte Segmentierungsoption
-* &lbrack;Inhalt&rbrack; Bodenfliesen - neue Muster und Optionen verfügbar
+* &lbrack;Inhalt&rbrack; Basis Kacheln - neue Muster und Optionen verfügbar
 * &lbrack;Inhalt&rbrack; Stickerei - Komplette Revamp des Filters
-* &lbrack;Inhalt&rbrack; Anpassung - Neuer metallischer Parameter + opazitätssichere Transformationskorrektur
+* &lbrack;Inhalt&rbrack; Anpassung - Neuer metallic Parameter + transformieren Deckkraftkorrektur
 
 **Fest:**
 
@@ -1794,7 +1907,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;UI&rbrack; Bildnachweise für den Begrüßungsbildschirm aktualisieren
 * &lbrack;UI&rbrack; Unsichtbare Trennlinie in Menüs reparieren
 * &lbrack;UI&rbrack; Optionsfelder zeigen eine QuickInfo an, wenn sie abgeschnitten werden
-* &lbrack;UI&rbrack; Typo: Starter-Materialien
+* &lbrack;UI&rbrack; Typo: Startmaterialien
 * &lbrack;Anwendung&rbrack; UTF-8-Zeichen in Elementnamen funktionieren nicht
 * &lbrack;Lokalisierung&rbrack; Kursiven Schriftstil für chinesisches Gebietsschema deaktivieren
 * &lbrack;Lokalisierung&rbrack; Lokalisierte Zeichenfolge, in zwei Zeilen aufgeteilt
@@ -1802,10 +1915,10 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Lokalisierung&rbrack; Formatieren von Zahlen mit Tausendertrennzeichen
 * &lbrack;Lokalisierung&rbrack; Lokalisieren der Datums- und Zeitanzeige
 * &lbrack;Lokalisierung&rbrack; Lokalisieren des Farbwählers unter Windows
-* &lbrack;Inhalt&rbrack; Transformieren - Bei aktivierter sicherer Transformation dreht sich die Normale alle 45° korrekt.
-* &lbrack;Inhalt&rbrack; Surface Relief - Beheben Sie Kachelprobleme mit dem fraktalen Perlin-Rauschen (erweitertes Rauschen)
+* &lbrack;Inhalt&rbrack; Transformieren - Wenn die sichere Transformation aktiviert ist, dreht sich die Normale alle 45° korrekt.
+* &lbrack;Inhalt&rbrack; Surface Relief - Beheben Sie Kachelung-Probleme beim fraktalen Perlin-Rauschen (erweiterte Rauschen)
 * &lbrack;Inhalt&rbrack; Brickwall-Muster - Height-Eingabe in 16-Bit
-* &lbrack;Inhalt&rbrack; Materialsymbol-Render - Problem mit Specular-Reflexionen
+* &lbrack;Inhalt&rbrack; Rendering von Material-Symbolen - Problem mit Specular-Reflexionen
 * &lbrack;Inhalt&rbrack; Farbvariation - Keine Farbverschiebung zwischen Farbeingaben und dem Ergebnis
 * &lbrack;Inhalt&rbrack; Farbvariation - Leistungsaktualisierung
 
@@ -1814,7 +1927,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * Die Umwandlung von Bildern in Materialien (KI-gestützt) mit hoher Auflösung kann sehr langsam erfolgen
 * Inhaltsbasierte Füllfilter sind bei hoher Auflösung langsam
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
-* Doppelte Speicherung des gleichen Materialschichtstapels nicht möglich
+* Doppelte Speicherung eines Material-Ebenenstapels ist nicht möglich.
 
 ### 2.3.0 (2020.3.0) Vermicelli
 
@@ -1851,11 +1964,11 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Fest:**
 
 * &lbrack;Layers&rbrack; Richtige Aktualisierung der Benutzeroberfläche bei mehreren Aktionen zum Rückgängigmachen/Wiederholen
-* &lbrack;Layers&rbrack; Abstürze bei mehreren Aktionen zum Rückgängigmachen/Wiederholen verhindern
-* &lbrack;Layers&rbrack; Absturz bei Verwendung von Bild zu Material (KI-gestützt) mit folgendem Protokoll: ungültige Geräteordinale
+* &lbrack;Layers&rbrack; Absturz verhindern, wenn mehrere Aktionen rückgängig gemacht/wiederholt werden
+* &lbrack;Layers&rbrack; Absturz bei der Verwendung von Bild zu Material (KI-gestützt) mit folgenden Protokollen: ungültige Geräteordinale
 * &lbrack;Filter&rbrack; Verbessern der NVIDIA-Grafikkartenerkennung für NVIDIA-spezifische Funktionen
 * &lbrack;Anwendung&rbrack; Absturz beim Schließen der Anwendung
-* &lbrack;Anwendung&rbrack; Beheben der VRAM-Betragserkennung auf dem MacOS
+* &lbrack;Anwendung&rbrack; VRAM auf MacOS beheben
 * &lbrack;Export&rbrack; Einige Exportvorgaben fehlen manchmal
 * &lbrack;Inhalt&rbrack; Öl-Malen-Effekt - Korrigieren des Height-Bereichs mit hoher Versatz-Amplitude
 * &lbrack;Inhalt&rbrack; Make It Tile Advanced - Keine ausgewaschene Grundfarbe beim Export
@@ -1867,7 +1980,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * Die Umwandlung von Bildern in Materialien (KI-gestützt) mit hoher Auflösung kann sehr langsam erfolgen
 * Inhaltsbasierte Füllfilter sind bei hoher Auflösung langsam
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
-* Doppelte Speicherung des gleichen Materialschichtstapels nicht möglich
+* Doppelte Speicherung eines Material-Ebenenstapels ist nicht möglich.
 
 ### 2.2.1 (2020.2.1) Udon
 
@@ -1887,35 +2000,35 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Beim Einfügen eines Stapels in einen Stapel wird der Disk-Cache nicht verwendet
 * &lbrack;Layers&rbrack; Einige Kanalnutzung werden berechnet, obwohl sie nicht verwendet werden.
 * &lbrack;Layers&rbrack; Beim Importieren von Bildern werden manchmal leere Ausgaben erstellt
-* &lbrack;2D Ansicht&rbrack; Wechseln zu einer anderen Ebene mit aktiviertem Zeichnungsmodus blockiert Schwenken und Zoomen
+* &lbrack;2D-Ansicht&rbrack; Wechseln zu einer anderen Ebene mit aktiviertem Zeichnungsmodus blockiert Schwenken und Zoomen
 * &lbrack;Inhalt&rbrack; Snow - 8-Bit-Problem auf dem Normalen-Map
-* &lbrack;Inhalt&rbrack; Pflasterbild - 8-Bit-Problem auf der normalen Karte
-* &lbrack;Inhalt&rbrack; Equalizer - 8-Bit-Problem auf der normalen Karte
-* &lbrack;Inhalt&rbrack; Kiesgenerator - 8-Bit-Problem auf der normalen Karte
-* &lbrack;Inhalt&rbrack; Bodenfliesen - Handle-Deckkraft und Specular level
-* &lbrack;Inhalt&rbrack; Mischzyklen je Exportvorgabe - Normalmap umkehren
-* &lbrack;Inhalt&rbrack; Korrigieren von Problemen mit riesigen Bildern von Bild zu Material (KI-gestützt)
+* &lbrack;Inhalt&rbrack; Pflasterbild - 8-Bit-Problem auf dem Normalen-Map
+* &lbrack;Inhalt&rbrack; Equalizer - 8-Bit-Problem auf dem Normalen-Map
+* &lbrack;Inhalt&rbrack; Kiesgenerator - 8-Bit-Problem auf der Normalen-Map
+* &lbrack;Inhalt&rbrack; Basis-Kacheln - Deckkraft und Specular level verwalten
+* &lbrack;Inhalt&rbrack; Mischzyklen je Exportvorgabe - Normalen-Map umkehren
+* &lbrack;Inhalt&rbrack; Korrigieren von Problemen mit großen Bildern von Bild zu Material (KI-gestützt)
 * &lbrack;Anwendung&rbrack; Absturz bei Auswahl von &quot;Sichern und neu starten&quot; bei Datenbankfehler
 * &lbrack;Anwendung&rbrack; Absturz beim schnellen Klicken auf dasselbe Asset
-* &lbrack;Anwendung&rbrack; Seltene Abstürze beim Beenden
+* &lbrack;Anwendung&rbrack; Seltene Absturz beim Beenden
 * &lbrack;Anwendung&rbrack; Absturz beim Ablegen von Dateien auf dem Startbildschirm
 * &lbrack;Anwendung&rbrack; Absturz, wenn eine beschädigte Umgebungsdatei geladen wird
 * &lbrack;Anwendung&rbrack; Seltener Absturz beim schnellen Wechseln des gerenderten Assets
 * &lbrack;Anwendung&rbrack; Einfrieren beim Beenden während der Datenverarbeitung eines Assets
-* &lbrack;Anwendung&rbrack; Seltener Absturz beim Start auf macOS
+* &lbrack;Anwendung&rbrack; Seltener Absturz beim Starten auf macOS
 * &lbrack;Anwendung&rbrack; Deadlock beim Schließen der Anwendung kurz nach dem Start
 * &lbrack;Rendering&rbrack; 3D-Ansicht flackert manchmal
 * &lbrack;UI&rbrack; Farbwähler und Widgets für Zufallsverteilung werden nicht an den restlichen Anpassungen ausgerichtet
-* &lbrack;Rendering&rbrack; Falsche Berechnungszeit angezeigt
+* &lbrack;Rendering&rbrack; Anzeige der falschen Berechnung
 * &lbrack;Export&rbrack; Einige Exportvorgaben fehlen manchmal
 
 **Bekannte Probleme:**
 
 * Die Umwandlung von Bildern in Materialien (KI-gestützt) mit hoher Auflösung kann sehr langsam erfolgen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Inhaltsbasierte Füllfilter sind bei hoher Auflösung langsam
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
-* Doppelte Speicherung des gleichen Materialschichtstapels nicht möglich
+* Doppelte Speicherung eines Material-Ebenenstapels ist nicht möglich.
 
 ### 2.2.0 (2020.2.0) Udon
 
@@ -1931,14 +2044,14 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Bildimport&rbrack; Entfernen von Materialien in der Bilderstellungsvorlage
 * &lbrack;Bildimport&rbrack; Zuweisen von Kanälen zu importierten Bitmaps automatisch anhand ihres Dateinamens
 * &lbrack;Bildimport&rbrack; Normalen-Map umkehren
-* &lbrack;2D Ansicht&rbrack; Einführung des Malmodus
-* &lbrack;2D Ansicht&rbrack; Die Malkacheln
-* &lbrack;2D Ansicht&rbrack; Festlegen eines Graustufenwerts für die Pinselfarbe
-* &lbrack;2D Ansicht&rbrack; Schwenken und Zoomen beim Malen
-* &lbrack;2D Ansicht&rbrack; X-Tastaturbefehl zum Umkehren des Graustufenwerts für Pinsel
-* &lbrack;2D Ansicht&rbrack; &lbrack; und &rbrack; Tastaturbefehle zum Ändern der Pinselgröße
-* &lbrack;2D Ansicht&rbrack; Strg (bzw. Befehl) + Mausrad zum Ändern der Pinselgröße
-* &lbrack;2D Ansicht&rbrack; Es ist jetzt möglich, die Quellposition bei Verwendung von Klon Patch zu ändern.
+* &lbrack;2D-Ansicht&rbrack; Einführung des Malmodus
+* &lbrack;2D-Ansicht&rbrack; Die Malkacheln
+* &lbrack;2D-Ansicht&rbrack; Festlegen eines Graustufenwerts für die Pinselfarbe
+* &lbrack;2D-Ansicht&rbrack; Schwenken und Zoomen beim Malen
+* &lbrack;2D-Ansicht&rbrack; X-Tastaturbefehl zum Umkehren des Graustufenwerts für Pinsel
+* &lbrack;2D-Ansicht&rbrack; &lbrack; und &rbrack; Tastaturbefehle zum Ändern der Pinselgröße
+* &lbrack;2D-Ansicht&rbrack; Strg (bzw. Befehl) + Mausrad zum Ändern der Pinselgröße
+* &lbrack;2D-Ansicht&rbrack; Es ist jetzt möglich, die Quellposition bei Verwendung von Klon Patch zu ändern.
 * &lbrack;Layers&rbrack; Umschalttaste + Ziehen und Ablegen, um Atlanten mit automatischer Streuung zu erstellen
 * &lbrack;Layers&rbrack; Alt + Ziehen und Ablegen fügt ein Material als Aufkleber ein
 * &lbrack;Layers&rbrack; Einfaches leg von Transformationsmatrizen vom Substance Designer
@@ -2055,8 +2168,8 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Bekannte Probleme:**
 
 * Inhaltsbasierte Füllfilter sind bei hoher Auflösung langsam
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
 
 ### 2.1.0 (2020.1.0) Tiramisu
@@ -2093,13 +2206,13 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Projekt&rbrack; Letztes Projekt beim Start öffnen
 * &lbrack;UI&rbrack; Neuer Kombinationsfeldstil
 * &lbrack;2D-Ansicht&rbrack; F Tastaturbefehl in 2D-Ansicht fokussieren
-* &lbrack;Filter&rbrack; Neue Unterstützung für das alchemist::parameterVisibility-Tag in Substance-Diagrammen
+* &lbrack;Filter&rbrack; Neue Unterstützung für das alchemist::parameterVisibility-Tag in Substance-Grafen
 * &lbrack;Filter&rbrack; Globale Anpassung der Parametersichtbarkeit auf Basis Ihres Workflows
 * &lbrack;Resources&rbrack; Neue Befehlszeilenoption zum Einrichten von Ressourcen und verknüpften Ordnern mit einer Konfigurationsdatei
 * &lbrack;Versionsprüfung&rbrack; Konfiguration der Versionsprüfung
-* &lbrack;Inhalt&rbrack; Neue Startmaterialien
+* &lbrack;Inhalt&rbrack; Neue Materialien für Einsteiger
 * &lbrack;Inhalt&rbrack; Bitmap zu Material : Fügen Sie die Möglichkeit hinzu, den metallic Kanal zu definieren (Uniform, benutzerdefinierter Bildimport, Farbauswahl).
-* &lbrack;Inhalt&rbrack; Anpassung: Fügen Sie die Unterstützung des PBR-Workflows für Specular/Glanz hinzu.
+* &lbrack;Inhalt&rbrack; Anpassung: Fügen Sie die Unterstützung des PBR-Specular/Glanz-Workflows hinzu.
 * &lbrack;Inhalt&rbrack; Atlas Scatter - Neue Parameter
 
 **Fest:**
@@ -2174,26 +2287,26 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Hinzugefügt:**
 
 * &lbrack;Workflow&rbrack; Unterstützung mehrerer Arbeitsabläufe
-* &lbrack;Workflow&rbrack; Unterstützung des PBR Specular Glossiness-Workflows
+* &lbrack;Workflow&rbrack; Unterstützung des PBR-Specular-Glanz-Workflows
 * &lbrack;Workflow&rbrack; Neues Bedienfeld &quot;Kanaleinstellungen&quot;
 * &lbrack;Workflow&rbrack; Arbeitsablaufauswahl bei der Projekterstellung
-* &lbrack;Kanaleinstellungen&rbrack; Bestimmte Kanalberechnung aktivieren/deaktivieren
+* &lbrack;Kanaleinstellungen&rbrack; Bestimmte Kanal-Berechnung aktivieren/deaktivieren
 * &lbrack;Kanaleinstellungen&rbrack; Liste der im aktuellen Material verfügbaren benutzerdefinierten Kanäle anzeigen
 * &lbrack;Kanaleinstellungen&rbrack; Automatische Berechnung benutzerdefinierter Kanäle, falls erforderlich
 * &lbrack;Kanaleinstellungen&rbrack; Berechnung benutzerdefinierter Kanäle erzwingen/blockieren
-* &lbrack;Layers&rbrack; Neue Benutzeroberfläche für Platzhalter für Materialeingabe in den Atlas Scatter- und Farbspritzer-Filtern
-* &lbrack;Layers&rbrack; Der Bildeingabeparameter eines Filters kann durch Unterschichten zugeführt werden.
+* &lbrack;Layers&rbrack; Neue Benutzeroberfläche für Platzhalter für Material-Eingabe in den Atlas Scatter- und Splatter-Filtern
+* &lbrack;Layers&rbrack; Der Eingabeparameter eines Filters kann durch Unterschichten zugeführt werden.
 * &lbrack;Layers&rbrack; Eine Benachrichtigung anzeigen, wenn einige Ebenen veraltet sind
 * &lbrack;Layers&rbrack; Möglichkeit, über die Benachrichtigung auf die neueste Version veralteter Ebenen zu aktualisieren
 * &lbrack;Projekt&rbrack; Neue Metadatenfelder bei der Projekterstellung
 * &lbrack;Inspire&rbrack; Generierte Varianten sind projektspezifisch
-* &lbrack;2D Ansicht&rbrack; Zwischen den Ebeneneingängen, Ebenenausgängen und den Materialausgängen wechseln
+* &lbrack;2D-Ansicht&rbrack; Zwischen den Ebeneneingängen, Ebenenausgängen und Material-Ausgängen wechseln
 * &lbrack;Begrüßungsbildschirm&rbrack; Option &quot;Importprojekt (.alch) hinzufügen&quot;
 * &lbrack;Voreinstellungen&rbrack; Neues Fenster &quot;Voreinstellungen&quot; zum Festlegen des Cachespeicherorts und der Datenschutzeinstellungen für die Analyse
 * &lbrack;UI&rbrack; Neue UI-Schaltflächen
 * &lbrack;Performance&rbrack; Gesamtverbesserung des Parallelisierungssystems
-* &lbrack;Performance&rbrack; Optimierung der Anzahl der Materialrechner
-* &lbrack;Motor&rbrack; Substance Engine-Update
+* &lbrack;Performance&rbrack; Optimierung der Anzahl der Material-Berechnungen
+* &lbrack;Engine&rbrack; Substance Engine-Update
 * &Klammer;Rahmen&Klammer; Upgrade auf Qt 5.13
 * &lbrack;MacOS&rbrack; Globale Verbesserungen der Unterstützung für macOS Catalina
 * &lbrack;Inhalt&rbrack; Anpassungsfilter - Normale Intensität und Umkehrparameter
@@ -2235,27 +2348,27 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Die Optionen &quot;Speichern&quot; und &quot;Speichern unter&quot; sind über die Benutzeroberfläche in der Symbolleiste des Ebenen-Stapels verfügbar.
 * &lbrack;Resources&rbrack; Klarere Breadcrumbs im Ressourcenfenster zum Navigieren durch Ordner
 * &lbrack;Resources&rbrack; Schaltfläche &quot;Zurück halten&quot; gedrückt, um auf alle oberen Ordner zuzugreifen
-* &lbrack;Resources&rbrack; Option &quot;Importierten Materialien neu laden&quot; hinzufügen, um sie auf die neueste Version zu aktualisieren
+* &lbrack;Resources&rbrack; Option &quot;Importierte Materialien neu laden&quot; hinzufügen, um sie auf die neueste Version zu aktualisieren
 * &lbrack;Layers&rbrack; Möglichkeit, das Bild in der Bildimportebene zu ändern
 * &lbrack;Layers&rbrack; Möglichkeit, ein Bild als Kanal zu definieren (Grundfarbe, Normal, Height,...) in der Bildimportebene
 * &lbrack;Inhalt&rbrack; Neuer Atlas Scatter-Filter zur Streuung neuer Atlaselemente aus Substance Source
-* &lbrack;Inhalt&rbrack; Neuer Ölfarben-Effektfilter
+* &lbrack;Inhalt&rbrack; Neuer Öl-Malen-Effektfilter
 * &lbrack;Inhalt&rbrack; Neuer Kanalgenerierungsfilter zum Generieren von Height, ambient occlusion und Rauheit aus Grundfarben und Normalen-Map
 
 **Fest:**
 
-* &lbrack;UI&rbrack; QuickInfos in der Symbolleiste &quot;Ebenenstapel&quot; erneut aktivieren
+* &lbrack;UI&rbrack; QuickInfos in der Symbolleiste des Ebenen-Stapels erneut aktivieren
 * &lbrack;UI&rbrack; Problem bei der Eingabe von zwei Dezimalstellen in einem Schiebereglerwert beheben
-* &lbrack;Performance&rbrack; Absturz beim schnellen Wechsel zwischen Materialien beheben
-* &lbrack;Export&rbrack; Das Wechseln zu einem anderen Material vor dem Ende eines Exports stürzt nicht mehr ab
+* &lbrack;Performance&rbrack; Absturz beim schnellen Wechseln zwischen Materialien beheben
+* &lbrack;Export&rbrack; Das Wechseln zu einem anderen Material vor dem Ende eines Exports führt nicht mehr zum Absturz
 * &lbrack;Resources&rbrack; Kontextmenü wird über dem Material angezeigt, wenn Sie mit der rechten Maustaste darauf klicken
 * &lbrack;Layers&rbrack; Der Link &quot;Klicken Sie hier&quot; funktioniert, wenn der Ebenenstapel leer ist
-* &blbrack;Vorgaben&blbrack; Schaltfläche &quot;Speichern entfernen&quot; im Bedienfeld &quot;Anpassen&quot;, wenn es sich um ein auf einem Alchemist erstelltes Material handelt
-* &lbrack;Tweak&rbrack; Informationsmeldung, die angezeigt wird, wenn es sich um ein in Alchemist erstelltes Material handelt
+* &blbrack;Vorgaben&blbrack; Schaltfläche &quot;Speichern&quot; im Tweak-Bedienfeld entfernen, wenn es sich um ein auf einem Alchemist erstelltes Material handelt
+* &lbrack;Tweak&rbrack; Informationsmeldung, die angezeigt wird, wenn es sich um ein auf einem Alchemist erstelltes Material handelt
 * &lbrack;Viewport&rbrack; Der Standardwert der Specular level-Textur wurde auf 0,04 korrigiert.
 * &lbrack;Dateimenü&rbrack; Korrigieren und Umbenennen Speichern und Speichern unter
-* &lbrack;Motor&rbrack; Aktualisieren Sie die Substance-Engine-Version, um einen Absturz einiger SBSAR-Dateien während des Imports zu vermeiden.
-* &lbrack;Inhalt&rbrack; Kachelfilter funktioniert auf dem Umgebungskanal der Verdeckung
+* &lbrack;Engine&rbrack; Aktualisieren Sie die Substance-Engine-Version, um den Absturz einiger SBSAR-Dateien während des Imports zu vermeiden.
+* &lbrack;Inhalt&rbrack; Kachelung-Filter funktioniert auf dem ambient occlusion-Kanal
 * &lbrack;Inhalt&rbrack; Crop-Filter funktioniert auf dem ambient occlusion-Kanal
 * &lbrack;Inhalt&rbrack; Wasserfilter modifiziert die Verstärkung des Höhen-Map
 * &lbrack;Inhalt&rbrack; Kachelung des oberen Materials im Deckkraft-Mischmodus korrigieren
@@ -2289,10 +2402,10 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Layers&rbrack; Absturz beheben, während der Name des Materials Sonderzeichen enthält
 * &lbrack;Layers&rbrack; Berechnung aller Filter, die ein Widget verwenden, beenden
 * &lbrack;Layers&rbrack; Vermeiden Sie Absturz bei der Verwendung von Klon-Ausbessern und inhaltsbasierten Füllfiltern
-* &lbrack;Layers&rbrack; Beheben von Abstürzen beim Ziehen und Ablegen eines Filters in einem Splätter-Eingabebereich
+* &lbrack;Layers&rbrack; Beheben von Absturz beim Ziehen und Ablegen eines Filters in einem Splätter-Eingabefach
 * &lbrack;Resources&rbrack; Absturz beim Verknüpfen lokaler Ordner oder Importieren von Ressourcen auf dem Substance Alchemist beheben
-* &lbrack;Sammlung&rbrack; Beheben von Abstürzen beim schnellen Wechsel zwischen Materialien
-* &lbrack;UI&rbrack; Absturz beheben, während der Wert null ist oder nicht gültig in Untertiteln, Versatz-Schieberegler im Viewport
+* &lbrack;Sammlung&rbrack; Absturz beim schnellen Wechseln zwischen Materialien beheben
+* &lbrack;UI&rbrack; Absturz beheben, während der Wert null ist oder in der Kachelung ungültig ist, Versatz-Schieberegler auf dem Viewport
 * &lbrack;Inspire&rbrack; Absturz beim Zugriff auf die Registerkarte &quot;Inspiration&quot; beheben
 * &lbrack;Inspire&rbrack; Beheben Sie den Absturz, während Sie an einem Material mit Stapeln gerade gespeicherter Ebenen inspirieren
 * &lbrack;Performance&rbrack; Schneller berechnen - schwere Substance-Materialien und -Filter (Kachelung)
@@ -2309,10 +2422,10 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Bekannte Probleme:**
 
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
-* Filter &quot;Normal zu Height&quot; kann auf MacOS abstürzen
+* Filter &quot;Normal zu Height&quot; kann Absturz auf MacOS enthalten
 
 ### 1.1.0 (2019.1.0) Sesam
 
@@ -2384,13 +2497,13 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Bekannte Probleme:**
 
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Schnelle Sichtbarkeit einer Delighter-Phase wird nicht empfohlen.
 * TIF-Bilder werden im Bedienfeld &quot;Eigenschaften&quot; der Bildimportebene nicht angezeigt
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
-* Filter &quot;Normal zu Height&quot; kann auf MacOS abstürzen
-* Kann beim Beenden auf MacOS immer noch willkürlich abstürzen
+* Filter &quot;Normal zu Height&quot; kann Absturz auf MacOS enthalten
+* Kann beim Beenden von MacOS immer noch zufällig Abstürze machen
 
 ### 0.8.0-beta Quinoa
 
@@ -2399,15 +2512,15 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Hinzugefügt:**
 
 * &lbrack;Resources&rbrack; Material-Ordner auf Ihren lokale Festplatten verbinden und spiegeln
-* &lbrack;Resources&rbrack; Durchsuchen Sie Ihre Materialordner und deren Unterordner
-* &lbrack;Resources&rbrack; Lösen Sie das Bedienfeld &quot;Materialressourcen&quot; in einem separaten Fenster, um Ihre Ressourcen im Vollbildmodus anzuzeigen.
+* &lbrack;Resources&rbrack; Durchsuchen Sie die Materialien-Ordner und deren Unterordner
+* &lbrack;Resources&rbrack; Das Bedienfeld &quot;Ressourcen&quot; in einem separaten Material trennen, um die Ressourcen im Vollbildmodus anzuzeigen
 * &lbrack;Resources&rbrack; Neues Layout des Bedienfelds &quot;Ressourcen&quot; zur Unterstützung der Navigation von Ordnern und Unterordnern
 * &lbrack;Resources&rbrack; Verwenden Sie das Breadcrumb, um durch Ihre Ordner zu navigieren
 * &lbrack;Resources&rbrack; Erzwingen der Synchronisierung Ihres lokalen Ordners mit der Option Synchronisieren , die per Rechtsklick aufgerufen werden kann
 * &lbrack;Resources&rbrack; Trennen Sie den lokalen Ordner mit der Option &quot;Trennen&quot;, die per Rechtsklick zugänglich ist
 * &lbrack;Verwalten&rbrack; Anzeigen eingebetteter Tags von Substance-Dateien
-* &lbrack;Verwalten&rbrack; Hinzufügen, Bearbeiten und Löschen von Tags Ihrer Materialien
-* &lbrack;Verwalten&rbrack; Material bewerten.
+* &lbrack;Verwalten&rbrack; Hinzufügen, Bearbeiten und Löschen von Tags Ihrer Materials
+* &lbrack;Verwalten&rbrack; Materials bewerten
 * &lbrack;Layers&rbrack; Panorama-Ausgabe unterstützen
 * &lbrack;Layers&rbrack; Sie können Bildeingaben in der Bildimportebene löschen
 * &lbrack;Layers&rbrack; Automatische Auswahl der neuen hinzugefügten Ebene
@@ -2442,7 +2555,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * Schnelle Sichtbarkeit einer Delighter-Phase wird nicht empfohlen.
 * TIF-Bilder werden im Bedienfeld &quot;Eigenschaften&quot; der Bildimportebene nicht angezeigt
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
-* Filter &quot;Normal zu Height&quot; kann auf MacOS abstürzen
+* Filter &quot;Normal zu Height&quot; kann Absturz auf MacOS enthalten
 * Kann beim Beenden von MacOS zufällig Absturz verursachen
 
 ### 0.7.0-beta Pepper
@@ -2480,21 +2593,21 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-* Absturz beim Speichern des Ebenenstapels beheben
+* Beheben eines Absturzes beim Speichern des Ebenenstapels
 * Es ist möglich, einen Wert über 1 im Umgebungsdrehungsregler hinzuzufügen.
-* Verlieren Sie die Überblendungsparameter nicht, wenn eine Überblendungsebene von der Überblendungsebene in die Materialebene hin- und hertransformiert wird
-* Duplikate beheben, wenn Variationen desselben Ebenenstapels mehrmals generiert werden
-* Beim erneuten Öffnen eines Materials merkt sich Alchemist die geänderten Bereiche (min und max) Ihrer Schieberegler
+* Verlieren Sie die Überblendungsparameter nicht, wenn eine Überblendungsebene von der Überblendungsebene zur Material-Ebene hin- und hertransformieren wird
+* Duplikate beheben, wenn Varianten desselben Ebenenstapels mehrmals generiert werden
+* Beim erneuten Öffnen eines Materials merkt sich Alchemist die geänderten Bereiche (min. und max.) Ihrer Schieberegler
 
 **Bekannte Probleme:**
 
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Schnelle Sichtbarkeit einer Delighter-Phase wird nicht empfohlen.
 * Import von benutzerdefinierten Umgebungen kann schwarz werden
 * TIF-Bilder werden im Bedienfeld &quot;Eigenschaften&quot; der Bildimportebene nicht angezeigt
 * Koma oder Punkt können ignoriert werden, wenn Sie einen bestimmten Wert in einen Schieberegler eingeben
-* Filter &quot;Normal zu Height&quot; kann auf MacOS abstürzen
+* Filter &quot;Normal zu Height&quot; kann Absturz auf MacOS enthalten
 
 ### 0.6.1-beta Orange
 
@@ -2502,7 +2615,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Hinzugefügt:**
 
-* &lbrack;Motor&rbrack; Substance Engine-Update, um mit der neuesten Substance Designer-Version kompatibel zu sein
+* &lbrack;Engine&rbrack; Substance Engine-Update, um mit der neuesten Substance Designer-Version kompatibel zu sein
 * &lbrack;Lizenz&rbrack; Aktualisieren des Lizenzordners für die erste Installation
 * &lbrack;Layers&rbrack; Sie können Ihren Ebenenstapel jederzeit neu laden, um Ihre benutzerdefinierten Filter zu aktualisieren.
 
@@ -2602,7 +2715,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Inhalt&rbrack; Neuer Stickereifilter
 * &lbrack;Inhalt&rbrack; Neuer Erosionsfilter
 * &lbrack;Inhalt&rbrack; Neuer Kiesgenerator
-* &lbrack;Inhalt&rbrack; Neuer Malfilter
+* &lbrack;Inhalt&rbrack; Neuer Malen-Filter
 * &lbrack;Inhalt&rbrack; Neuer Filter &quot;Parkettmuster&quot;
 * &lbrack;Inhalt&rbrack; Neuer Filter &quot;Pflastermuster&quot;
 * &lbrack;Inhalt&rbrack; Neuer Perforationsfilter
@@ -2612,20 +2725,20 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-* &lbrack;Viewport&rbrack; Sphäre-Gitter mit X2-Kacheln auf X
-* &lbrack;Viewport&rbrack; Absturz beim Laden der eigenen Umgebung
+* &lbrack;Viewport&rbrack; Sphäre Mesh mit Kachelung x2 auf X
+* &lbrack;Viewport&rbrack; Absturz beim Laden Ihrer eigenen Umgebung
 * &lbrack;Viewport&rbrack; Umgebungs-Map verwenden jetzt auch den Belichtungswert
-* &lbrack;Viewport&rbrack; F-Verknüpfung setzt Kamerawinkel nicht zurück
-* &lbrack;Export&rbrack; SBS-Export funktioniert mit dem neuesten Substance Designer 2018.3.3
+* &lbrack;Viewport&rbrack; F Tastaturbefehl setzt Kamera nicht zurück
+* &lbrack;Export&rbrack; SBS Export funktioniert mit dem neuesten Substance Designer 2018.3.3
 * &lbrack;Export&rbrack; SBSAR-Export entspricht den gleichen Richtlinien wie Substance Source Materials
 * &lbrack;UI&rbrack; Bildlaufleisten können gezogen werden
 * Sonderzeichen werden für Ordner- und Dateipfade unterstützt
-* Die Miniaturansicht wird neu generiert, wenn Sie Ihr Material speichern
+* Die Miniaturansicht wird neu generiert, wenn Sie das Material speichern
 
 **Bekannte Probleme:**
 
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
 * Import von benutzerdefinierten Umgebungen kann schwarz werden
 * TIF-Bilder werden im Bedienfeld &quot;Eigenschaften&quot; der Bildimportebene nicht angezeigt
@@ -2643,17 +2756,17 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Fest:**
 
 * Der Drehungsparameter verfügt über ein entsprechendes Schieberegler-Widget.
-* Blauen Farbverlauf beim Ziehen und Ablegen von Materialien korrigieren
-* Materialüberblendung beim Ablegen eines Materials unter die erste Ebene korrigieren
+* Blauen Linieneindruck beim Ziehen und Ablegen von Materialien korrigieren
+* Korrektur der Materialien-Überblendung beim Ablegen eines Materials unter der ersten Ebene
 * Bildeingaben nur dann anschließen, wenn kein benutzerdefinierter Bildpfad festgelegt wurde
 
 **Bekannte Probleme:**
 
 * Sonderzeichen im Dateipfad verhindern das Speichern eines Materials
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
-* Absturz beim Laden der eigenen Umgebung
+* Absturz beim Laden Ihrer eigenen Umgebung
 
 ### 0.5.1-beta Nacho
 
@@ -2661,14 +2774,14 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-* Absturzbericht, Fehlerbericht und Lizenzen-Popups beheben
+* Beheben von Absturz-Berichten, Fehlerberichten und Lizenzen-Popups
 
 **Bekannte Probleme:**
 
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
-* Absturz beim Laden der eigenen Umgebung
+* Absturz beim Laden Ihrer eigenen Umgebung
 
 ### 0.5.0-beta Nacho
 
@@ -2678,8 +2791,8 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 * &lbrack;Ebenenstapel&rbrack; Neuanordnung von Ebenen
 * &lbrack;Ebenenstapel&rbrack; Ausgeblendete Ebenen löschen
-* &lbrack;Ebenenstapel&rbrack; Importieren Sie ein Material direkt an einer Position Ihrer Wahl
-* &lbrack;Ebenenstapel&rbrack; Materialeingabe als neuer Filterparametertyp
+* &lbrack;Ebenenstapel&rbrack; Material direkt an einer Position Ihrer Wahl importieren
+* &lbrack;Ebenenstapel&rbrack; Material-Eingabe als neuer Filterparametertyp
 * &lbrack;Performance&rbrack; Leistungssteigerung durch dynamisches Substance Engine-Budget
 * &lbrack;Performance&rbrack; Bessere OpenGL-Leistung, insbesondere auf MacOS
 * &lbrack;Daten&rbrack; Schnelleres Daten-Upgrade nach Veröffentlichung einer neuen Version
@@ -2688,15 +2801,15 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Fest:**
 
-* Mögliche Abstürze beim Beenden der Anwendung beheben
+* Mögliche Absturz beim Beenden der Anwendung beheben
 * Popup-Fenster &quot;Exportieren&quot; wird beim Exportieren großer Sammlungen schneller geöffnet
 
 **Bekannte Probleme:**
 
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
-* Absturz beim Laden der eigenen Umgebung
+* Absturz beim Laden Ihrer eigenen Umgebung
 
 ### 0.4.0-beta Muffin
 
@@ -2709,27 +2822,27 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;Export&rbrack; Exportwarteschlange im Exportbedienfeld sichtbar
 * &lbrack;Export&rbrack; Benennen Sie Ihre Sammlung oder Ihr Material vor dem Export
 * &lbrack;Daten&rbrack; Als Material speichern durch Drücken von Strg+Umschalt+S
-* &lbrack;Daten&rbrack; Material durch Drücken von Strg+S speichern.
-* &lbrack;Daten&rbrack; Sammlungen und Materialien sind versionsübergreifend kompatibel.
-* &lbrack;Daten&rbrack; Aktualisiere deinen Materialebenen-Stapel mit aktuellen Filtern.
+* &lbrack;Daten&rbrack; Speichern Sie Ihr Material, indem Sie Strg+S drücken.
+* &lbrack;Daten&rbrack; Sammlungen und Materials sind versionsübergreifend kompatibel.
+* &lbrack;Daten&rbrack; Material-Ebenenstapel mit aktuellen Filtern aktualisieren
 * &lbrack;Daten&rbrack; Hot Reload importierter benutzerdefinierter Filter
 * &lbrack;UI&rbrack; Visuelles Feedback im Viewport während der Datenverarbeitung
 * &lbrack;UI&rbrack; Neuer Schaltflächenstil
 * &lbrack;UI&rbrack; Popup &quot;Speichern&quot; zeigt den Namen der aktiven Sammlung an
 * &lbrack;UI&rbrack; Quellbilder einer Bildimportebene ändern
 * &lbrack;Inhalt&rbrack; Benutzerdefinierte Verwendungen werden jetzt unterstützt
-* &lbrack;Inhalt&rbrack; In den Bildeingabeparametern werden mehr Bildformate unterstützt
-* &lbrack;Inhalt&rbrack; Neuer Kachelfilter mit dem Namen &quot;Make It Tile Advanced&quot;
+* &lbrack;Inhalt&rbrack; Mehr Bildformate werden in Bild-Eingabeparametern unterstützt
+* &lbrack;Inhalt&rbrack; Neuer Kachelung-Filter mit dem Namen &quot;Make It Tile Advanced&quot;
 * &lbrack;Inhalt&rbrack; Aktualisierung des Wasserfilters
 
 **Fest:**
 
-* &quot;Bitmap zu Material&quot; übernimmt den Workflow für Specular/Glanz
+* Bitmap zu Material verwaltet den Specular-/Glanz-Workflow
 
 **Bekannte Probleme:**
 
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Delighter wird auf RTX-GPU-Karten nicht unterstützt
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
 
@@ -2740,14 +2853,14 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 **Fest:**
 
 * Generieren einer Farbvariante mit 10 farbextrahierten Abstürzen
-* Generieren einer Farbvariante mit einem gerade gespeicherten Ebenenstapel stürzt ab
+* Generieren einer Farbvariante mit einem gerade gespeicherten Ebenenstapel Absturz
 * Falsche Links im Popup-Fenster &quot;Substance Alchemist-Versionsupdate&quot;
 
 **Bekannte Probleme:**
 
-* Die Bitmap zu Material verarbeitet den Workflow für Specular/Raueit nicht
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Bitmap zu Material verarbeitet den Workflow für Specular/Rauheit nicht
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
 
 ### 0.3.0-beta Lasagne
@@ -2766,12 +2879,12 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * &lbrack;UX&rbrack; Aktionen für Sammlung, auf die per Rechtsklick zugegriffen werden kann
 * &lbrack;UX&rbrack; Löschen eines Bildes oder eines Elements in &quot;Inspiration&quot; zulassen
 * &lbrack;UX&rbrack; Substance Alchemist wird maximiert gestartet
-* &lbrack;Assets&rbrack; Neue Möglichkeit zum Speichern von Materialien, um sie in nächsten Versionen dauerhaft zu halten
+* &lbrack;Assets&rbrack; Neue Möglichkeit zum Speichern von Materials, um sie in den nächsten Versionen dauerhaft zu erhalten
 * &lbrack;Hilfe&rbrack; Zugriff auf die Online-Dokumentation über das Hilfemenü
 * &lbrack;Performance&rbrack; Schnellere Farbvariationen auf komplexen Materialien, die mit Substance Alchemist erstellt wurden
-* &lbrack;Performance&rbrack; Verringern von Speicherlecks beim Wechseln von Labs
+* &lbrack;Performance&rbrack; Verringern von Speicherlecks beim Wechseln von Labors
 * &lbrack;Inhalt&rbrack; Skalierungsprüfer zur Diagnose der Physische Größe Ihres Materials
-* &lbrack;Inhalt&rbrack; Update Italien Venice Mosaik Fliesenmaterial
+* &lbrack;Inhalt&rbrack; Update Italien Venice Mosaik Kachel Material
 * &lbrack;Inhalt&rbrack; Moosspritzer aktualisieren
 
 **Fest:**
@@ -2782,10 +2895,10 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Bekannte Probleme:**
 
-* Mit einer früheren Version erstellte Materialien sind in der neuen Version nicht verfügbar.
-* Die Bitmap zu Material verarbeitet den Workflow für Specular/Raueit nicht
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Materialien, die mit einer früheren Version erstellt wurden, sind in der neuen Version nicht verfügbar.
+* Die Bitmap zu Material verarbeitet den Workflow für Specular/Rauheit nicht
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
 
 ### 0.2.0-beta Kiwi
@@ -2817,9 +2930,9 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Bekannte Probleme:**
 
-* Mit einer früheren Version erstellte Materialien sind in der neuen Version nicht verfügbar.
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Materialien, die mit einer früheren Version erstellt wurden, sind in der neuen Version nicht verfügbar.
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
 
 ### 0.1.1-beta Jam
@@ -2845,12 +2958,12 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Bekannte Probleme:**
 
-* Mit einer früheren Version erstellte Materialien sind in der neuen Version nicht verfügbar.
+* Materialien, die mit einer früheren Version erstellt wurden, sind in der neuen Version nicht verfügbar.
 * &lbrack;MacOS&rbrack; Das Schließen des Substance Alchemist kann ein &quot;Beenden erzwingen&quot; erfordern
-* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen
-* Delighter stürzt mit älteren NVIDIA-Treibern ab (weniger als 400.x)
+* Die Verwendung mehrerer Delighter in einem Material wird nicht empfohlen.
+* Delighter-Absturz mit älteren NVIDIA-Treibern (weniger als 400.x)
 * Der schnelle Wechsel der Sichtbarkeit einer Delighter-Bühne wirkt sich auf die Leistung aus
-* Der Materialexport kann abstürzen
+* Absturz beim Exportieren von Materialien
 
 ### 0.1.0-beta IceCream
 
@@ -2861,7 +2974,7 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 * Material-Überblendung mit 4 Überblendungstypen (Height-Überblendung, Beispiel-Überblendung, Krümmung-Überblendung, AO-Überblendung)
 * Einführung eines Caching-Mechanismus zur Optimierung von Ebenenstapel-Neuberechnungen
 * Automatische Auswahl eines Materials in &quot;Inspire&quot;, wenn es im Viewport vorhanden ist
-* Normales Format zentralisiert im Bedienfeld &quot;Materialeinstellungen&quot;
+* Normales Material zentralisiert im Bedienfeld &quot;Formateinstellungen&quot;
 * Steuerelemente für Freistellungs- und Kachelungen-Widgets (-90xB0,+90xB0, Quadrat erstellen,...) reinigen
 * Neuer Snow-Filter
 
@@ -2874,5 +2987,5 @@ Auf dieser Seite werden alle Änderungen, die an Substance 3D Sampler vorgenomme
 
 **Bekannte Probleme:**
 
-* Gestreckte Farbe durch schnelles Umschalten der Ebenensichtbarkeit
+* Gedehnt Farbton durch schnelles Umschalten der Ebenensichtbarkeit
 * Fokus setzt Kamera zurück
