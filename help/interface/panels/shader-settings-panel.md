@@ -1,5 +1,5 @@
 ---
-helpx_url: "https://helpx.adobe.com/substance-3d-sampler/interface/panels/shader-settings-panel.html"
+helpx_url: "https://helpx.adobe.com/de/substance-3d-sampler/interface/panels/shader-settings-panel.html"
 breadcrumb-title: ""
 description: Erfahren Sie, wie Sie das Bedienfeld "Shader-Einstellungen" in Substance 3D Sampler verwenden, um Material-Shader-Eigenschaften und Rendering-Optionen zu konfigurieren.
 helpx_creative_field: ""
