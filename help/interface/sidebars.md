@@ -1,9 +1,9 @@
 ---
-helpx_url: "https://helpx.adobe.com/de/substance-3d-sampler/interface/sidebars.html"
+helpx_url: "https://helpx.adobe.com/substance-3d-sampler/interface/sidebars.html"
 description: Erfahren Sie mehr über die linken und rechten Seitenleisten in der Benutzeroberfläche von Substance 3D Sampler, um zu Werkzeugen, Bedienfeldern und Anwendungsfunktionen zu navigieren.
 title: Seitenleisten
-hold: true
-source-git-commit: 09278e59a21757710d15d1bb447002a4aecb25a7
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '358'
 ht-degree: 5%
@@ -21,7 +21,7 @@ Von der **linken Seitenleiste** aus können Sie:
 
 * **Inhalt hinzufügen und importieren**: Importiere Bilder, und lege fest, wie sie in dein Projekt integriert werden sollen.
 * **3D-Assets durchsuchen**: Greifen Sie innerhalb von Creative Cloud Desktop auf Tausende von Materials von Substance 3D Assets zu.
-* Auf **Schnellaktionen** zugreifen: Eine Sammlung von Maßnahmen, um bestimmte Ziele schnell zu erreichen. [Weitere Informationen zu **Schnellaktionen &#x200B;**](../features-and-workflows/quick-actions.md)**.**
+* Auf **Schnellaktionen** zugreifen: Eine Sammlung von Maßnahmen, um bestimmte Ziele schnell zu erreichen. [Weitere Informationen zu **Schnellaktionen **](../features-and-workflows/quick-actions.md)**.**
 * Schneller Zugriff auf Filter.
 * Öffnen Sie die folgenden Fenster erneut, wenn sie geschlossen sind:
   * Der Bereich &quot;**Schnellaktionen&quot;**.

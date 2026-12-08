@@ -1,8 +1,8 @@
 ---
 title: Modus "Niedrige Spezifikation"
 description: Hier erfahren Sie mehr über den Modus mit geringen Systemanforderungen, den Sampler aktiviert, wenn die Hardware nicht die Mindestsystemanforderungen erfüllt.
-hold: true
-source-git-commit: 59761aab02bff266047813f1714e3f53ddcb805c
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '222'
 ht-degree: 0%
@@ -28,7 +28,7 @@ Darüber hinaus verhindert der Modus mit niedriger Spezifikation Exporte über 2
 
 ![](../assets/low-spec-mode-export-message.png)
 
-*Diese Meldung wird im **Exportfenster**&#x200B;angezeigt, während Sie sich im **Modus mit niedriger Spezifikation**&#x200B;befinden, um zusätzliche Informationen bereitzustellen.*
+*Diese Meldung wird im **Exportfenster**angezeigt, während Sie sich im **Modus mit niedriger Spezifikation**befinden, um zusätzliche Informationen bereitzustellen.*
 
 ## Wie finde ich heraus, ob der Modus für niedrige Spezifikationen aktiviert ist?
 

@@ -1,5 +1,5 @@
 ---
-helpx_url: "https://helpx.adobe.com/de/substance-3d-sampler/getting-started.html"
+helpx_url: "https://helpx.adobe.com/substance-3d-sampler/getting-started.html"
 breadcrumb-title: ""
 description: Lernen Sie in Substance 3D Sampler die Grundlagen der Material-Erstellung, des Projekt-Managements und der Workflow-Optimierung kennen.
 helpx_creative_field: ""
@@ -10,8 +10,8 @@ helpx_tags: ""
 title: Erste Schritte
 user-guide-description: ""
 user-guide-title: ""
-hold: true
-source-git-commit: 8b2438eb381e35c19ab379a5fc14c962fd5b9b0a
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '201'
 ht-degree: 5%
