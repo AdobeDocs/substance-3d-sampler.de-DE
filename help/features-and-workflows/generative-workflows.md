@@ -1,22 +1,21 @@
 ---
 helpx_url: "https://helpx.adobe.com/de/substance-3d-sampler/features-and-workflows/generative-workflows.html"
-breadcrumb-title: ''
-description: Erfahren Sie, wie Sie in Substance 3D Sampler generative Workflows verwenden, einschließlich Funktionen von Text zu Textur, Text zu Muster und Bild zu Textur.
+breadcrumb-title: ""
+description: Erfahren Sie, wie Sie in Substance 3D Sampler generative Workflows verwenden, die Funktionen von Text zu Textur, Text zu Muster und Bild zu Textur umfassen.
 helpx_creative_field: ""
 helpx_description: Substance 3D Sampler
 helpx_experience_level: ""
 helpx_learn_topic: ""
 helpx_tags: ""
 title: Generative Workflows
-user-guide-description: ''
-user-guide-title: ''
-source-git-commit: 55277f7a92e97bf530dd2a2edf4e16c88bb57793
+user-guide-description: ""
+user-guide-title: ""
+hold: true
+source-git-commit: 1c96aba0485224fb7bdb40931f74b7b016a7a08f
 workflow-type: tm+mt
 source-wordcount: '595'
 ht-degree: 0%
-
 ---
-
 
 # Generative Workflows
 
@@ -33,7 +32,7 @@ So verwenden Sie die Umwandlung von Text in Textur:
 1. Öffnen Sie den Bereich <b>Generative (Beta) </b> in der linken Symbolleiste.
 1. Wählen Sie &quot;<b>Textur</b>&quot; in der Dropdownliste &quot;Typ&quot; aus.
 1. Geben Sie eine Textaufforderung ein, die die zu erstellende Textur beschreibt.
-1. Verwenden Sie <b>Generieren</b>, um Texturen zu generieren. Bei jeder Verwendung der Funktion werden vier Varianten generiert.
+1. Verwenden Sie <b>Generieren</b>, um mit dem Generieren von Texturen zu beginnen. Bei jeder Verwendung der Funktion werden vier Varianten generiert.
 1. Sie können das gewünschte Ergebnis entweder per Drag &amp; Drop in die 3D- oder 2D-Ansicht ziehen, um die <b>Vorlage zur Material-Erstellung</b> zu öffnen, oder <b>es über die dedizierte Schaltfläche den Ebenen</b> hinzufügen. Sie können das Ergebnis auch Ihren <b>Assets</b> hinzufügen, um es später leicht wiederzufinden.
 
 Sie können das Ergebnis dann wie bei jeder anderen Textur verwenden, z. B. &quot;Bild zu Material&quot; ausführen und darüber weitere Filter hinzufügen.

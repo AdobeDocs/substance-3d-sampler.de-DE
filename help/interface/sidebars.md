@@ -2,8 +2,8 @@
 helpx_url: "https://helpx.adobe.com/de/substance-3d-sampler/interface/sidebars.html"
 description: Erfahren Sie mehr über die linken und rechten Seitenleisten in der Benutzeroberfläche von Substance 3D Sampler, um zu Werkzeugen, Bedienfeldern und Anwendungsfunktionen zu navigieren.
 title: Seitenleisten
-hold: true
-source-git-commit: 09278e59a21757710d15d1bb447002a4aecb25a7
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '358'
 ht-degree: 5%

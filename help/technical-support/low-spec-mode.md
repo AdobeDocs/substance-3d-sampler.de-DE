@@ -1,8 +1,8 @@
 ---
 title: Modus "Niedrige Spezifikation"
 description: Hier erfahren Sie mehr über den Modus mit geringen Systemanforderungen, den Sampler aktiviert, wenn die Hardware nicht die Mindestsystemanforderungen erfüllt.
-hold: true
-source-git-commit: 59761aab02bff266047813f1714e3f53ddcb805c
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '222'
 ht-degree: 0%

@@ -2,8 +2,8 @@
 helpx_url: "https://helpx.adobe.com/de/substance-3d-sampler/technical-support.html"
 description: Greifen Sie auf technische Supportressourcen für Substance 3D Sampler zu, um Antworten auf häufig gestellte Fragen und Anleitungen zur Fehlerbehebung zu erhalten.
 title: Technischer Support
-hold: true
-source-git-commit: 8b2438eb381e35c19ab379a5fc14c962fd5b9b0a
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '68'
 ht-degree: 8%
